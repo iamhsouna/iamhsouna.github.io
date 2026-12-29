@@ -1,338 +1,295 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hsouna Zinoubi — Freelance IT Developer</title>
-<meta name="description" content="Hsouna Zinoubi — Freelance IT Developer, 18 years in IT (since 2008). Linux systems, CLI tooling and AI infrastructure. Open-source projects in Go, Rust and Python.">
-<style>
-  :root {
-    --ink: #12181f;
-    --muted: #5b6672;
-    --line: #e2e7ec;
-    --accent: #0d7ea8;
-    --accent-soft: #eaf6fb;
-    --bg: #f6f8fa;
-    --card: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    padding: 32px 16px 64px;
-  }
-  .page {
-    max-width: 860px;
-    margin: 0 auto;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.12);
-  }
-  header {
-    background: linear-gradient(135deg, #0e1726 0%, #123047 60%, #0d7ea8 200%);
-    color: #fff;
-    padding: 34px 34px 28px;
-  }
-  header h1 { margin: 0; font-size: 30px; letter-spacing: -.4px; line-height: 1.15; }
-  header .role { margin: 8px 0 0; color: #cfe9f6; font-size: 16px; font-weight: 600; }
-  header .avail { margin: 14px 0 0; font-size: 14px; color: #e7f4fb; }
-  header .avail strong { color: #fff; }
-  .contact {
-    margin-top: 18px; padding-top: 16px;
-    border-top: 1px solid rgba(255,255,255,.18);
-    display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px;
-  }
-  .contact a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
-  .contact a:hover { border-bottom-color: #fff; }
-  main { padding: 30px 34px 36px; }
-  section + section { margin-top: 30px; }
-  h2 {
-    font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase;
-    color: var(--accent); margin: 0 0 14px; font-weight: 700;
-  }
-  h3 { font-size: 16px; margin: 0; }
-  p { margin: 0 0 12px; }
-  p:last-child { margin-bottom: 0; }
-  .entry + .entry { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
-  .entry-head .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .where { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
-  ul { margin: 0; padding-left: 19px; }
-  li { margin-bottom: 5px; }
-  li:last-child { margin-bottom: 0; }
-  a { color: var(--accent); }
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .project {
-    border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; background: #fcfdfe;
-  }
-  .project h3 { font-size: 15px; }
-  .project .stack {
-    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .6px;
-    text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
-    border-radius: 999px; padding: 2px 9px; margin: 4px 0 7px;
-  }
-  .project p { font-size: 14px; color: #333c45; margin: 0; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .skill {
-    font-size: 13.5px; background: #f2f5f8; border: 1px solid var(--line);
-    border-radius: 999px; padding: 4px 12px; color: #253039;
-  }
-  .langs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
-  .langs div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding-bottom: 4px; font-size: 14.5px; }
-  .langs span:last-child { color: var(--muted); }
-  .note {
-    font-size: 13.5px; color: var(--muted); background: #f7f9fb;
-    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
-    padding: 10px 14px; margin-top: 14px;
-  }
-  .print-btn {
-    position: fixed; right: 20px; bottom: 20px; z-index: 5;
-    background: #0e1726; color: #fff; border: 0; border-radius: 999px;
-    padding: 11px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
-    box-shadow: 0 8px 24px -8px rgba(14,23,38,.6);
-  }
-  .print-btn:hover { background: #0d7ea8; }
-  footer { padding: 0 34px 30px; color: var(--muted); font-size: 13px; }
-
-  @media (max-width: 640px) {
-    body { padding: 16px 10px 48px; }
-    header, main, footer { padding-left: 20px; padding-right: 20px; }
-    .projects, .langs { grid-template-columns: 1fr; }
-    header h1 { font-size: 25px; }
-  }
-
-  @media print {
-    :root { --bg: #fff; }
-    body { background: #fff; padding: 0; font-size: 10pt; line-height: 1.42; }
-    .page { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
-    header { background: #0e1726 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 10mm 12mm 5mm; }
-    header h1 { font-size: 22pt; }
-    header .role { font-size: 10.5pt; margin-top: 4px; }
-    header .avail { font-size: 9.5pt; margin-top: 8px; }
-    .contact { margin-top: 10px; padding-top: 9px; font-size: 9pt; gap: 4px 14px; }
-    main { padding: 5mm 12mm 3mm; }
-    footer { display: none; }
-    .print-btn { display: none; }
-    h2 { font-size: 8.5pt; margin-bottom: 6px; letter-spacing: 1.1px; }
-    section + section { margin-top: 4mm; }
-    .entry + .entry { margin-top: 3mm; padding-top: 3mm; }
-    ul { padding-left: 14px; }
-    li { margin-bottom: 2px; }
-    p { margin-bottom: 7px; }
-    a { color: var(--ink); text-decoration: none; }
-    .project { break-inside: avoid; padding: 7px 10px; border-radius: 7px; }
-    .project h3 { font-size: 10pt; }
-    .project .stack { font-size: 7pt; padding: 1px 6px; margin: 2px 0 4px; }
-    .project p { font-size: 9pt; }
-    .entry { break-inside: avoid; }
-    .skills, .projects { gap: 3px 6px; }
-    .skill { font-size: 8.5pt; padding: 2px 8px; }
-    .langs div { font-size: 9.5pt; }
-    .note { font-size: 8.5pt; padding: 6px 9px; margin-top: 6px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hsouna Zinoubi — Linux Systems, AI Infrastructure &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Linux Systems Engineer, AI Inference Infrastructure & Senior Full-Stack Developer (Rust, Go, TypeScript, PHP, PostgreSQL/PostGIS, Proxmox, Docker, CUDA, llama.cpp, vLLM). 17+ years hands-on IT, 5,300+ Hugging Face downloads. Open to relocation & remote (CET).">
+  <link rel="canonical" href="https://zinoubi.com/">
+  <style>
+    :root {
+      --bg: #070d17;
+      --bg-card: #0e1726;
+      --bg-soft: #132036;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.4);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --heading: #f8fafc;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --pill-bg: rgba(56, 189, 248, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(14, 165, 233, 0.16), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(16, 185, 129, 0.1), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 13, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; }
+    .brand { font-weight: 800; font-size: 16px; color: var(--heading); letter-spacing: -0.3px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--heading); text-decoration: none; }
+    .hero { padding: 54px 0 36px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+    h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; color: var(--heading); letter-spacing: -0.8px; line-height: 1.12; }
+    .subtitle { margin-top: 12px; font-size: clamp(16px, 2.2vw, 19px); color: #cbd5e1; max-width: 780px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+    .metric { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--heading); }
+    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--heading);
+      transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: transparent; color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    section { padding: 34px 0; border-top: 1px solid var(--border); }
+    .sec-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color .15s;
+    }
+    .card:hover { border-color: var(--border-hi); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--heading); }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px; background: var(--pill-bg); color: var(--accent); white-space: nowrap; }
+    .tag.green { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .card-foot { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; display: flex; gap: 14px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .skill-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .skill-box h4 { font-size: 13.5px; color: var(--heading); margin-bottom: 8px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 12px; background: var(--bg-soft); color: #cbd5e1; border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; }
+    .visa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .visa-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .visa-card h4 { font-size: 14px; color: var(--heading); margin-bottom: 4px; }
+    .visa-card p { font-size: 13px; color: var(--muted); }
+    .exp-list { display: flex; flex-direction: column; gap: 14px; }
+    .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .exp-top h3 { font-size: 16px; color: var(--heading); }
+    .exp-top span { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .exp-org { font-size: 13.5px; color: var(--muted); margin: 2px 0 8px; }
+    .exp-card ul { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+    .exp-card li { margin-bottom: 4px; }
+    .cv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    footer { padding: 30px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 760px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid2, .grid3, .skills-grid, .visa-grid, .cv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="page">
-
-  <header>
-    <h1>Hsouna Zinoubi</h1>
-    <p class="role">Freelance IT Developer — 18 years in IT (since 2008) · Linux Systems · CLI Tooling · AI Infrastructure</p>
-    <p class="avail"><strong>Open to work:</strong> EU · United Kingdom · Canada · Australia · Gulf. On-site, hybrid or remote.</p>
-    <div class="contact">
-      <span>Sidi Bouzid, Tunisia</span>
-      <a href="mailto:iamhsouna@gmail.com">iamhsouna@gmail.com</a>
-      <a href="tel:+21652177620">+216 52 177 620</a>
-      <a href="https://github.com/iamhsouna">github.com/iamhsouna</a>
-      <a href="https://www.linkedin.com/in/hsouna-zinoubi">linkedin.com/in/hsouna-zinoubi</a>
-      <a href="https://huggingface.co/iamhsouna">huggingface.co/iamhsouna</a>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand">hsouna<span>.zinoubi</span></div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#mobility">Work Authorization</a>
+        <a href="#cvs">CVs</a>
+        <a href="mailto:hsouna@zinoubi.com">Contact</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
+  <main class="wrap">
+    <header class="hero">
+      <div class="status-pill"><span class="dot"></span>Available immediately · Relocation (EU / Canada / UAE) or Remote B2B (CET / UTC+1)</div>
+      <h1>Hsouna Zinoubi</h1>
+      <p class="subtitle">
+        <strong>Linux Systems Engineer, AI Inference Infrastructure &amp; Senior Full-Stack Developer</strong> — 17+ years of hands-on production engineering in <strong>Rust, Go, TypeScript, PHP, PostgreSQL/PostGIS, Proxmox VE, Docker, and local GPU AI inference</strong>.
+      </p>
 
-    <section>
-      <h2>Profile</h2>
-      <p>Self-taught IT professional with 18 years of hands-on experience (since 2008): from PC repair, networking and PHP websites to Linux server administration, command-line tooling and local AI infrastructure. I build and maintain public open-source software in Go, Rust and Python, and I have run an online business end to end.</p>
-      <p>My work is practical: diagnosing Linux and GPU environments, shipping working tools, and reading systems carefully enough to fix them. The projects below are public and runnable — they are the clearest evidence of what I can do.</p>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Freelance IT Developer</h3>
-          <span class="meta">2019 – Present</span>
-        </div>
-        <p class="where">Self-employed · Sidi Bouzid, Tunisia · Remote</p>
-        <ul>
-          <li>Deliver web and application development, server administration, deployment and IT support for clients.</li>
-          <li>Build and maintain open-source developer tooling: a Linux/GPU system monitor (Go), a Hugging Face downloader (Rust), and terminal/application utilities (Python).</li>
-          <li>Convert and package large language models to GGUF for local inference, published on Hugging Face.</li>
-          <li>Run and troubleshoot local AI infrastructure: llama.cpp / llama-server, vLLM, Docker, Proxmox, GPU memory and model-compatibility issues — keeping private data and documents off public AI services.</li>
-          <li>Deploy and operate client workloads on AWS (EC2, S3, SES, Bedrock), Google Cloud, Azure and DigitalOcean; containers with Docker, Podman and Kubernetes.</li>
-        </ul>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val">17+ yrs</div><div class="metric-lbl">Hands-on IT &amp; Linux since 2008</div></div>
+        <div class="metric"><div class="metric-val">5,300+</div><div class="metric-lbl">Hugging Face GGUF downloads</div></div>
+        <div class="metric"><div class="metric-val">CET / UTC+1</div><div class="metric-lbl">Same timezone as Paris &amp; Berlin</div></div>
+        <div class="metric"><div class="metric-val">EN · FR · AR</div><div class="metric-lbl">Fluent EN · Professional FR</div></div>
       </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Freelance IT Technician &amp; Web Developer</h3>
-          <span class="meta">2008 – 2019</span>
-        </div>
-        <p class="where">Self-employed · Sidi Bouzid, Tunisia</p>
-        <ul>
-          <li>Computer repair and maintenance (hardware and software) for individuals and small businesses.</li>
-          <li>Network installation and troubleshooting: cabling, routers, Wi-Fi and shared internet access.</li>
-          <li>Built and maintained PHP websites for local clients.</li>
-          <li>Ran and maintained a publinet / internet café: workstations, network and day-to-day IT support.</li>
-          <li>Server installation and maintenance, including virtualisation with OpenVZ and QEMU/KVM; diagnosed and fixed MySQL/InnoDB backup and charset issues on cPanel/LAMP hosting.</li>
-        </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:hsouna@zinoubi.com">Email: hsouna@zinoubi.com</a>
+        <a class="btn" href="#cvs">Download Tailored CVs (PDF)</a>
+        <a class="btn" href="https://github.com/iamhsouna" target="_blank" rel="noopener">GitHub (@iamhsouna)</a>
+        <a class="btn" href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener">Hugging Face (@iamhsouna)</a>
+        <a class="btn" href="tel:+21652177620">+216 52 177 620</a>
       </div>
+    </header>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Founder &amp; CEO</h3>
-          <span class="meta">2021 – Present</span>
-        </div>
-        <p class="where">TANIT TRAVEL · Dubai, United Arab Emirates · Operations currently on hold</p>
-        <ul>
-          <li>Founded and ran an online travel services business serving UAE and GCC customers.</li>
-          <li>Tourist visa processing for the UAE and GCC countries, flight ticketing and hotel reservations.</li>
-          <li>Owned the full operation: customer service, supplier relationships, web presence and order handling.</li>
-          <li>Business placed on hold due to regional circumstances.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Selected Projects</h2>
-      <div class="projects">
-
-        <div class="project">
-          <h3>lintop</h3>
-          <div class="stack">Go</div>
-          <p>Real-time Linux terminal system monitor with NVIDIA, AMD and Intel GPU support. An htop-style view that also tracks GPU load, memory and temperature.</p>
-        </div>
-
-        <div class="project">
-          <h3>hfd</h3>
-          <div class="stack">Rust</div>
-          <p>Fast Hugging Face model and dataset downloader: multi-connection, resumable transfers, SHA-256 integrity verification and a terminal dashboard.</p>
-        </div>
-
-        <div class="project">
-          <h3>Bouzid FM</h3>
-          <div class="stack">Python</div>
-          <p>Self-hosted Tunisian AI radio station. Generates Arabic content, synthesises voice, mixes station imaging and broadcasts through AzuraCast from one terminal control panel.</p>
-        </div>
-
-        <div class="project">
-          <h3>lyra</h3>
-          <div class="stack">Rust</div>
-          <p>Local song generation studio with a terminal UI and a web UI sharing one core: presets, validation and a GPU-backed generation runner.</p>
-        </div>
-
-        <div class="project">
-          <h3>agentclick</h3>
-          <div class="stack">Python</div>
-          <p>Wraps any command and plays typing-style audio as output streams. Cross-platform, with install scripts and audio fallback handling.</p>
-        </div>
-
-        <div class="project">
-          <h3>AppGrab</h3>
-          <div class="stack">Python</div>
-          <p>Command-line search and download workflow for Android APK and iOS IPA packages, with configuration and installer tooling.</p>
-        </div>
-
-        <div class="project">
-          <h3>GGUF model conversion</h3>
-          <div class="stack">Hugging Face</div>
-          <p>Credited converter of published GGUF model variants, including quantisation selection, model metadata and local inference documentation.</p>
-        </div>
-
-      </div>
-      <p class="note">All projects are public: <a href="https://github.com/iamhsouna">github.com/iamhsouna</a> and <a href="https://huggingface.co/iamhsouna">huggingface.co/iamhsouna</a>. Some were built using AI-assisted coding workflows.</p>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills">
-        <span class="skill">Linux</span>
-        <span class="skill">Bash</span>
-        <span class="skill">Python</span>
-        <span class="skill">PHP</span>
-        <span class="skill">Go</span>
-        <span class="skill">Rust</span>
-        <span class="skill">Docker</span>
-        <span class="skill">Proxmox</span>
-        <span class="skill">Kubernetes</span>
-        <span class="skill">Podman</span>
-        <span class="skill">QEMU/KVM · OpenVZ</span>
-        <span class="skill">AWS (EC2, S3, SES, Bedrock)</span>
-        <span class="skill">Google Cloud</span>
-        <span class="skill">Azure</span>
-        <span class="skill">DigitalOcean</span>
-        <span class="skill">MySQL / PostgreSQL</span>
-        <span class="skill">Git</span>
-        <span class="skill">Server administration</span>
-        <span class="skill">Command-line tooling</span>
-        <span class="skill">AI-assisted development</span>
-        <span class="skill">llama.cpp</span>
-        <span class="skill">vLLM</span>
-        <span class="skill">Hugging Face</span>
-        <span class="skill">GGUF / model quantisation</span>
-        <span class="skill">GPU computing</span>
-        <span class="skill">Troubleshooting</span>
+    <section id="projects">
+      <div class="sec-title">Selected Open-Source &amp; Production Systems</div>
+      <div class="grid2">
+        <article class="card">
+          <div class="card-head"><h3>hfd — Fast Hugging Face Downloader</h3><span class="tag">Rust · CLI / TUI</span></div>
+          <p>Parallel, multi-connection Hugging Face model &amp; dataset downloader with crash recovery, SHA-256 verification, and an interactive GGUF quantization picker.</p>
+          <div class="card-foot"><a href="https://github.com/iamhsouna/hfd" target="_blank" rel="noopener">Source on GitHub →</a></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>lintop — Linux + GPU System Monitor</h3><span class="tag">Go · /proc &amp; /sys</span></div>
+          <p>Real-time terminal observability tool combining CPU, RAM, disk, and network telemetry with live NVIDIA, AMD, and Intel GPU load, VRAM, and thermals.</p>
+          <div class="card-foot"><a href="https://github.com/iamhsouna/lintop" target="_blank" rel="noopener">Source on GitHub →</a></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>GGUF Model Quantization &amp; Serving</h3><span class="tag green">5,367+ Downloads</span></div>
+          <p>Converted, quantized, and published GGUF model artifacts on Hugging Face with reproducible VRAM sizing and local llama.cpp / vLLM serving notes.</p>
+          <div class="card-foot"><a href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener">View on Hugging Face →</a></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>lyra — Local GPU Audio Generation Studio</h3><span class="tag">Rust · TUI + Web</span></div>
+          <p>Local song generation studio with shared Rust core powering both a terminal interface and a web UI over a GPU-backed inference runner.</p>
+          <div class="card-foot"><a href="https://github.com/iamhsouna/lyra" target="_blank" rel="noopener">Source on GitHub →</a></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Multi-Tenant B2B iGaming RGS &amp; Wallet</h3><span class="tag">TypeScript · Node · SQL</span></div>
+          <p>Architected a turnkey white-label B2B aggregator and multi-tenant runtime with seamless wallet settlement, operator provisioning, and real-time back-office tooling.</p>
+          <div class="card-foot"><span style="color:var(--muted)">Private production codebase · Demo on request</span></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Geospatial Delivery API &amp; Visa Platform</h3><span class="tag">Next.js · NestJS · PostGIS</span></div>
+          <p>Built a PostGIS delivery routing API with Flutter apps (customer, driver, merchant) and TANIT TRAVEL's bilingual English/Arabic RTL visa portal in Next.js/Prisma/Docker.</p>
+          <div class="card-foot"><a href="https://github.com/iamhsouna/bouzid-fm" target="_blank" rel="noopener">Also see Bouzid FM (Python AI Radio) →</a></div>
+        </article>
       </div>
     </section>
 
-    <section>
-      <h2>Languages</h2>
-      <div class="langs">
-        <div><span>Arabic</span><span>Native</span></div>
-        <div><span>French</span><span>Professional working</span></div>
-        <div><span>English</span><span>Full professional</span></div>
-        <div><span>Italian</span><span>Basic</span></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Lycée Mixte Sidi Bouzid</h3>
-          <span class="meta">2009</span>
+    <section id="skills">
+      <div class="sec-title">Core Engineering Stack</div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>Linux, Virtualization &amp; Cloud</h4>
+          <div class="pills">
+            <span class="pill">Debian / Ubuntu</span><span class="pill">Proxmox VE</span><span class="pill">KVM &amp; LXC</span><span class="pill">Docker</span><span class="pill">systemd</span><span class="pill">Nginx</span><span class="pill">AWS EC2 / SES</span><span class="pill">Cloudflare</span><span class="pill">TCP/IP · DNS · TLS</span>
+          </div>
         </div>
-        <p class="where">Secondary education — Baccalaureate not completed</p>
-        <p>Studied for the Baccalaureate; the final examination was not passed, so no diploma was awarded. Technical skills are self-taught through hands-on work and public open-source projects.</p>
+        <div class="skill-box">
+          <h4>AI &amp; GPU Inference Infrastructure</h4>
+          <div class="pills">
+            <span class="pill">NVIDIA CUDA</span><span class="pill">Apple Silicon</span><span class="pill">llama.cpp</span><span class="pill">vLLM</span><span class="pill">GGUF Quantization</span><span class="pill">Hugging Face Hub</span><span class="pill">Containerized Agents</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Languages &amp; Systems Tooling</h4>
+          <div class="pills">
+            <span class="pill">Rust</span><span class="pill">Go</span><span class="pill">TypeScript</span><span class="pill">Python</span><span class="pill">PHP</span><span class="pill">Bash</span><span class="pill">SQL</span><span class="pill">Tauri v2</span><span class="pill">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Full-Stack Web, Mobile &amp; Data</h4>
+          <div class="pills">
+            <span class="pill">Next.js</span><span class="pill">NestJS</span><span class="pill">Prisma</span><span class="pill">PostgreSQL</span><span class="pill">PostGIS</span><span class="pill">MySQL</span><span class="pill">SQLite</span><span class="pill">Flutter</span><span class="pill">RTL / i18n</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Practical Notes</h2>
-      <ul>
-        <li><strong>Work authorisation:</strong> based in Tunisia; requires a work permit and visa sponsorship.</li>
-        <li><strong>Availability:</strong> immediate, subject to visa processing.</li>
-        <li><strong>References:</strong> available on request.</li>
-      </ul>
+    <section id="experience">
+      <div class="sec-title">Experience</div>
+      <div class="exp-list">
+        <div class="exp-card">
+          <div class="exp-top"><h3>Independent Linux Systems, AI Infrastructure &amp; Full-Stack Engineer</h3><span>2019 – Present</span></div>
+          <div class="exp-org">Self-Employed · Tunisia (Remote CET / UTC+1)</div>
+          <ul>
+            <li>Architected and operated multi-container Linux servers (Proxmox VE, KVM/LXC, Docker, Nginx, Cloudflare Tunnels) running web platforms, PostgreSQL/PostGIS databases, and automated Bash/Python maintenance.</li>
+            <li>Built production web &amp; desktop software in TypeScript (Next.js/NestJS), PHP, Rust/Tauri, and Flutter — including multi-tenant B2B transaction platforms, geospatial delivery systems, and offline retail POS.</li>
+            <li>Deployed and tuned local GPU LLM inference workloads (llama.cpp, vLLM, CUDA) and shipped public open-source Rust &amp; Go CLI tools plus 5,367+ downloaded GGUF models.</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <div class="exp-top"><h3>Founder &amp; Technical Operations Lead</h3><span>2021 – Present</span></div>
+          <div class="exp-org">TANIT TRAVEL · Dubai, UAE</div>
+          <ul>
+            <li>Built the customer, agent, and admin UAE/GCC visa processing platform (Next.js, TypeScript, Prisma, Docker, RTL Arabic/English) and led supplier, booking, and international customer operations.</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <div class="exp-top"><h3>IT Infrastructure Technician &amp; Web Developer</h3><span>2008 – 2019</span></div>
+          <div class="exp-org">Independent Consulting · Tunisia</div>
+          <ul>
+            <li>Designed wired/wireless LANs, supported multi-workstation Linux/Windows environments, and built &amp; maintained PHP/MySQL client websites for over a decade.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
+    <section id="mobility">
+      <div class="sec-title">Straightforward International Work Authorization (Experience-Based · No Degree Blocker)</div>
+      <div class="visa-grid">
+        <div class="visa-card">
+          <h4>Germany — EU Blue Card IT Specialist</h4>
+          <p><strong>§ 18g Abs. 2 AufenthG</strong> (17+ yrs documented IT experience — no university degree or German required) + <strong>§ 81a Fast-Track</strong>.</p>
+        </div>
+        <div class="visa-card">
+          <h4>Netherlands &amp; Malta — Fast EU Tracks</h4>
+          <p><strong>Netherlands IND Recognised Sponsor</strong> (2-week approval, no degree required) · <strong>Malta SEI / KEI</strong> (5–15 business days, 3+ yrs IT experience).</p>
+        </div>
+        <div class="visa-card">
+          <h4>Canada — Francophone Mobility (C16)</h4>
+          <p><strong>LMIA-Exempt</strong> outside Quebec ($230 CAD employer fee only, 2-week Global Skills Strategy processing for TEER 1 IT roles).</p>
+        </div>
+        <div class="visa-card">
+          <h4>France &amp; Italy — Bilateral &amp; Blue Card</h4>
+          <p><strong>France</strong> 2008 Tunisia bilateral IT list (no labor market test) &amp; Talent Carte Bleue (M1801/M1802) · <strong>Italy</strong> Carta Blu UE (3+ yrs ICT).</p>
+        </div>
+        <div class="visa-card">
+          <h4>UAE &amp; GCC — Rapid Deployment</h4>
+          <p>Prior Dubai founder &amp; UAE licence holder; fluent English, native Arabic, professional French; fast 2–6 week Free Zone onboarding.</p>
+        </div>
+        <div class="visa-card">
+          <h4>Remote B2B — Start Immediately</h4>
+          <p>Based in CET (UTC+1 — identical to Paris, Berlin, Amsterdam, Zurich). Zero-friction remote contract onboarding available immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cvs">
+      <div class="sec-title">Download 1-Page Tailored CVs (PDF)</div>
+      <div class="cv-grid">
+        <a class="btn" href="/cv/Hsouna-Zinoubi-AI-Linux-Infra-EN.pdf" target="_blank">📄 Linux Systems &amp; AI Infrastructure CV (English)</a>
+        <a class="btn" href="/cv/Hsouna-Zinoubi-FullStack-iGaming-EN.pdf" target="_blank">📄 Senior Full-Stack &amp; Multi-Tenant Systems CV (English)</a>
+        <a class="btn" href="/cv/Hsouna-Zinoubi-IT-FR.pdf" target="_blank">📄 CV Ingénieur Systèmes Linux, IA &amp; Full-Stack (Français)</a>
+        <a class="btn" href="/cv/Hsouna-Zinoubi-IT-DACH-EN.pdf" target="_blank">📄 Germany / DACH EU Blue Card IT Specialist CV (English)</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Hsouna Zinoubi · Self-taught systems &amp; software engineer since 2008 · Sidi Bouzid, Tunisia (CET)</div>
+      <div><a href="mailto:hsouna@zinoubi.com">hsouna@zinoubi.com</a> · <a href="https://github.com/iamhsouna">GitHub</a> · <a href="https://huggingface.co/iamhsouna">Hugging Face</a></div>
+    </footer>
   </main>
-
-  <footer>
-    Hsouna Zinoubi · <a href="https://github.com/iamhsouna">github.com/iamhsouna</a>
-  </footer>
-
-</div>
-
-<button class="print-btn" onclick="window.print()">Save as PDF</button>
-
 </body>
 </html>
