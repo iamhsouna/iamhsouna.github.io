@@ -1,327 +1,767 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lens="all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hsouna Zinoubi — Senior Full-Stack Software Engineer &amp; Linux / AI Systems Architect</title>
-  <meta name="description" content="Senior Full-Stack Software Engineer & Linux / AI Systems Architect (TypeScript, Next.js, NestJS, PHP, PostgreSQL/PostGIS, Flutter, Rust, Go, Proxmox, Docker, CUDA, llama.cpp, vLLM). 17+ years shipping production web, mobile, desktop, and AI infrastructure systems. Open to relocation & remote (CET).">
+  <title>Hsouna Zinoubi — Systems, AI Infrastructure &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Hsouna Zinoubi — Senior Full-Stack Software Engineer & Linux / AI Systems Architect (18 yrs since 2008). Upstream OSS contributor to Graphistry, NVIDIA, NATS & Atuin; Rust, Go, TypeScript, Python, Proxmox, Docker, CUDA, llama.cpp. Open to relocation (EU / Canada / UAE) & remote B2B (UTC+1).">
   <link rel="canonical" href="https://zinoubi.com/">
-  <style>
-    :root {
-      --bg: #070d17;
-      --bg-card: #0e1726;
-      --bg-soft: #132036;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hi: rgba(56, 189, 248, 0.42);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --heading: #f8fafc;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --pill-bg: rgba(56, 189, 248, 0.1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(1200px 600px at 15% -10%, rgba(14, 165, 233, 0.16), transparent 60%),
-                  radial-gradient(900px 500px at 90% 10%, rgba(16, 185, 129, 0.1), transparent 55%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
-    nav {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 13, 23, 0.84);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; }
-    .brand { font-weight: 800; font-size: 16px; color: var(--heading); letter-spacing: -0.3px; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; font-weight: 500; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--heading); text-decoration: none; }
-    .hero { padding: 52px 0 36px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7; font-size: 13px; font-weight: 600;
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-    h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; color: var(--heading); letter-spacing: -0.8px; line-height: 1.12; }
-    .subtitle { margin-top: 12px; font-size: clamp(16px, 2.2vw, 19px); color: #cbd5e1; max-width: 820px; }
-    .track-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .track-chip {
-      font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 7px;
-      background: var(--bg-soft); border: 1px solid var(--border); color: var(--heading);
-    }
-    .track-chip strong { color: var(--accent); }
-    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
-    .metric { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .metric-val { font-size: 21px; font-weight: 800; color: var(--heading); }
-    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--heading);
-      transition: border-color .15s, transform .15s;
-    }
-    .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); text-decoration: none; }
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: transparent; color: #fff; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    section { padding: 34px 0; border-top: 1px solid var(--border); }
-    .sec-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 14px; }
-    .sub-heading { font-size: 15px; font-weight: 700; color: var(--heading); margin: 20px 0 12px; display: flex; align-items: center; gap: 8px; }
-    .sub-heading:first-of-type { margin-top: 0; }
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; display: flex; flex-direction: column; gap: 8px;
-      transition: border-color .15s;
-    }
-    .card:hover { border-color: var(--border-hi); }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-size: 16px; font-weight: 700; color: var(--heading); }
-    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px; background: var(--pill-bg); color: var(--accent); white-space: nowrap; }
-    .tag.green { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .card-foot { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 14px; }
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .skill-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .skill-box h4 { font-size: 13.5px; color: var(--heading); margin-bottom: 8px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill { font-size: 12px; background: var(--bg-soft); color: #cbd5e1; border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; }
-    .visa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .visa-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .visa-card h4 { font-size: 14px; color: var(--heading); margin-bottom: 4px; }
-    .visa-card p { font-size: 13px; color: var(--muted); }
-    .exp-list { display: flex; flex-direction: column; gap: 14px; }
-    .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
-    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .exp-top h3 { font-size: 16px; color: var(--heading); }
-    .exp-top span { font-size: 13px; color: var(--accent); font-weight: 600; }
-    .exp-org { font-size: 13.5px; color: var(--muted); margin: 2px 0 8px; }
-    .exp-card ul { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
-    .exp-card li { margin-bottom: 4px; }
-    .cv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    footer { padding: 30px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    @media (max-width: 760px) {
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-      .grid2, .skills-grid, .visa-grid, .cv-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zinoubi.com/">
+  <meta property="og:title" content="Hsouna Zinoubi — Systems, AI Infrastructure & Full-Stack Engineer">
+  <meta property="og:description" content="18 years shipping production software, hardened Linux/Proxmox systems, local GPU AI inference (18,776+ Hugging Face GGUF downloads), and verified upstream PRs to Graphistry, NVIDIA, NATS & Atuin.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hsouna Zinoubi — Systems, AI Infrastructure & Full-Stack Engineer">
+  <meta name="twitter:description" content="Proof, not adjectives. Verified OSS PRs (Graphistry, NVIDIA, NATS, Atuin), Rust/Go/TS systems, and EU/Canada/UAE relocation eligibility.">
+  <script>
+    try {
+      if (localStorage.getItem("zinoubi_theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hsouna Zinoubi",
+    "url": "https://zinoubi.com",
+    "email": "mailto:hsouna@zinoubi.com",
+    "telephone": "+21652177620",
+    "jobTitle": "Senior Full-Stack Software Engineer & Linux / AI Systems Architect",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sidi Bouzid",
+      "addressCountry": "TN"
+    },
+    "sameAs": [
+      "https://github.com/iamhsouna",
+      "https://huggingface.co/iamhsouna"
+    ],
+    "knowsAbout": [
+      "Linux Systems Administration",
+      "AI Inference Infrastructure",
+      "Rust",
+      "Go",
+      "TypeScript",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Proxmox VE",
+      "Docker",
+      "CUDA",
+      "llama.cpp"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav>
-    <div class="wrap nav-inner">
-      <div class="brand">hsouna<span>.zinoubi</span></div>
-      <div class="nav-links">
-        <a href="#software">Full-Stack Apps</a>
-        <a href="#systems">Linux &amp; AI Systems</a>
-        <a href="#skills">Stack</a>
-        <a href="#experience">Experience</a>
-        <a href="#mobility">Work Authorization</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="folio-nav">
+    <div class="wrap folio-inner">
+      <div class="folio-brand">
+        <a class="wordmark" href="#top">ZINOUBI<span class="wordmark-slash">/</span>08—26</a>
+        <span class="live-clock" aria-label="Local time in Tunisia (UTC+1 / CET)">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>UTC+1</span>
+          <span id="clock-tunis">--:--</span>
+        </span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#oss-proof">OSS Proof</a>
+        <a href="#systems">Systems</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#stack">Stack</a>
+        <a href="#mobility">Mobility</a>
         <a href="#cvs">CVs</a>
-        <a href="mailto:hsouna@zinoubi.com">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="cmdk-open" class="ctrl-btn" type="button" aria-haspopup="dialog" aria-controls="cmdk-backdrop" title="Open engineering command palette (Cmd+K or /)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="ctrl-btn ctrl-btn-icon" type="button" aria-pressed="false" aria-label="Switch to Obsidian dark theme" title="Toggle Swiss Paper / Obsidian theme">
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="ctrl-btn ctrl-btn-accent" href="mailto:hsouna@zinoubi.com">Email</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
-    <header class="hero">
-      <div class="status-pill"><span class="dot"></span>Available immediately · Relocation (EU / Canada / UAE) or Remote B2B (CET / UTC+1)</div>
-      <h1>Hsouna Zinoubi</h1>
-      <p class="subtitle">
-        <strong>Senior Full-Stack Software Engineer &amp; Linux / AI Systems Architect</strong> — 17+ years designing and shipping production web, mobile, and desktop software (<strong>TypeScript, Next.js, NestJS, PHP, PostgreSQL/PostGIS, Flutter, Rust, Go</strong>) alongside hardened <strong>Linux, Docker, Proxmox, Cloud, and GPU AI inference</strong> infrastructure.
-      </p>
-
-      <div class="track-bar">
-        <span class="track-chip"><strong>Software Engineering:</strong> TypeScript · Next.js · NestJS · PHP · PostgreSQL/PostGIS · Flutter · Rust/Tauri</span>
-        <span class="track-chip"><strong>Systems &amp; AI Infra:</strong> Debian/Ubuntu · Proxmox · Docker · Go · Rust · CUDA · llama.cpp · vLLM</span>
-      </div>
-
-      <div class="metrics">
-        <div class="metric"><div class="metric-val">17+ yrs</div><div class="metric-lbl">Production software &amp; Linux since 2008</div></div>
-        <div class="metric"><div class="metric-val">End-to-End</div><div class="metric-lbl">Schema, APIs, UI, mobile &amp; prod ops</div></div>
-        <div class="metric"><div class="metric-val">5,300+</div><div class="metric-lbl">Hugging Face GGUF downloads</div></div>
-        <div class="metric"><div class="metric-val">CET · EN/FR</div><div class="metric-lbl">Berlin/Paris timezone · Fluent EN &amp; FR</div></div>
-      </div>
-
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:hsouna@zinoubi.com">Email: hsouna@zinoubi.com</a>
-        <a class="btn" href="#cvs">Download Tailored CVs (PDF)</a>
-        <a class="btn" href="https://github.com/iamhsouna" target="_blank" rel="noopener">GitHub (@iamhsouna)</a>
-        <a class="btn" href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener">Hugging Face (@iamhsouna)</a>
-        <a class="btn" href="tel:+21652177620">+216 52 177 620</a>
-      </div>
-    </header>
-
-    <section id="software">
-      <div class="sec-title">Production Full-Stack Software &amp; Application Engineering</div>
-      <div class="grid2">
-        <article class="card">
-          <div class="card-head"><h3>TANIT TRAVEL — Bilingual Multi-Role Visa &amp; Booking SaaS</h3><span class="tag green">Next.js · Prisma · Docker</span></div>
-          <p>Engineered a full-stack UAE/GCC travel and visa processing platform with separate customer, agent, and admin portals, RBAC workflows, document upload pipelines, and full English/Arabic RTL internationalization.</p>
-          <div class="card-foot"><span style="color:var(--muted)">TypeScript · Next.js · Prisma · PostgreSQL · Docker</span></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>Geospatial Delivery Platform &amp; 3 Mobile Apps</h3><span class="tag green">NestJS · PostGIS · Flutter</span></div>
-          <p>Built a real-time PostGIS spatial routing and dispatch backend API, web merchant console, and dedicated Flutter mobile applications for customers, couriers, and merchants with bilingual French/Arabic UX and COD settlement.</p>
-          <div class="card-foot"><span style="color:var(--muted)">NestJS · PostgreSQL/PostGIS · WebSockets · Flutter</span></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>Offline-First Retail Point-of-Sale &amp; Inventory Suite</h3><span class="tag green">Rust · Tauri v2 · SQLite</span></div>
-          <p>Shipped a fast cross-platform touchscreen desktop POS application with zero-downtime offline SQLite persistence, legacy MySQL data migration, barcode scanning, inventory ledgers, and thermal receipt printing.</p>
-          <div class="card-foot"><span style="color:var(--muted)">Rust · Tauri v2 · TypeScript · SQLite · MySQL Migration</span></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>Multi-Tenant B2B Transaction Runtime &amp; Ops Automation</h3><span class="tag green">TypeScript · PHP · SQL</span></div>
-          <p>Architected high-concurrency multi-tenant backend services featuring transactional ledger settlement, tenant provisioning, real-time admin dashboards, and two-way Telegram support/operations automation bots.</p>
-          <div class="card-foot"><span style="color:var(--muted)">Node.js · TypeScript · PHP · PostgreSQL · REST/WebSockets</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="systems">
-      <div class="sec-title">Open-Source Systems Tooling, Linux &amp; AI Infrastructure</div>
-      <div class="grid2">
-        <article class="card">
-          <div class="card-head"><h3>hfd — Parallel Hugging Face Downloader</h3><span class="tag">Rust · CLI / TUI</span></div>
-          <p>Resumable multi-connection Hugging Face model &amp; dataset downloader with crash recovery, SHA-256 integrity verification, and an interactive GGUF quantization picker.</p>
-          <div class="card-foot"><a href="https://github.com/iamhsouna/hfd" target="_blank" rel="noopener">Source on GitHub →</a></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>lintop — Linux + Multi-GPU System Monitor</h3><span class="tag">Go · /proc &amp; /sys</span></div>
-          <p>Real-time terminal observability tool combining CPU, RAM, disk, and network telemetry with live NVIDIA, AMD, and Intel GPU load, VRAM, and thermals.</p>
-          <div class="card-foot"><a href="https://github.com/iamhsouna/lintop" target="_blank" rel="noopener">Source on GitHub →</a></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>GGUF Model Quantization &amp; Local LLM Serving</h3><span class="tag green">5,367+ Downloads</span></div>
-          <p>Converted, quantized, and published GGUF model variants on Hugging Face with reproducible VRAM budgeting and production llama.cpp / vLLM GPU serving setups.</p>
-          <div class="card-foot"><a href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener">View on Hugging Face →</a></div>
-        </article>
-        <article class="card">
-          <div class="card-head"><h3>lyra &amp; Bouzid FM — Local GPU Audio &amp; AI Pipelines</h3><span class="tag">Rust · Python · GPU</span></div>
-          <p>Built <strong>lyra</strong> (shared Rust core powering both TUI and Web UI over a local GPU inference runner) and <strong>Bouzid FM</strong> (automated Python AI broadcast pipeline).</p>
-          <div class="card-foot">
-            <a href="https://github.com/iamhsouna/lyra" target="_blank" rel="noopener">lyra on GitHub →</a>
-            <a href="https://github.com/iamhsouna/bouzid-fm" target="_blank" rel="noopener">Bouzid FM →</a>
+  <main id="main" class="wrap">
+    <!-- 01 / HERO -->
+    <section id="top" class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>No. 01 · Available Immediately · Relocation (EU / Canada / UAE) &amp; Remote B2B</span>
           </div>
-        </article>
+
+          <h1 class="hero-title">Hsouna <span class="hero-title-italic">Zinoubi</span></h1>
+
+          <p class="hero-manifesto">
+            <strong>Senior Full-Stack Software Engineer &amp; Linux / AI Systems Architect.</strong>
+            18 years shipping from kernel telemetry, Proxmox fleets, and local GPU inference to multi-tenant web, mobile, and desktop software — in <strong>Rust, Go, TypeScript, Python &amp; PHP</strong>.
+          </p>
+
+          <div class="lens-bar" role="region" aria-label="Audience lens switcher">
+            <span class="lens-label">View Lens</span>
+            <div class="lens-group">
+              <button class="lens-btn" type="button" data-lens-btn="all" aria-pressed="true">All Work</button>
+              <button class="lens-btn" type="button" data-lens-btn="systems" aria-pressed="false">Systems &amp; AI Infra</button>
+              <button class="lens-btn" type="button" data-lens-btn="fullstack" aria-pressed="false">Full-Stack Engineering</button>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:hsouna@zinoubi.com">hsouna@zinoubi.com</a>
+            <button id="copy-email-hero" class="btn btn-copy" type="button" data-copy-email>Copy Email</button>
+            <a class="btn" href="#cvs">Tailored CVs (PDF)</a>
+            <a class="btn" href="https://github.com/iamhsouna" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn" href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+          </div>
+        </div>
+
+        <aside class="ledger-box" aria-label="Live engineering dossier metrics">
+          <div class="ledger-head">
+            <span>Engineering Ledger</span>
+            <span>@iamhsouna</span>
+          </div>
+          <ul class="ledger-rows">
+            <li class="ledger-row">
+              <span class="ledger-k">Experience</span>
+              <span class="ledger-v">18 yrs (2008–2026)</span>
+            </li>
+            <li class="ledger-row">
+              <span class="ledger-k">GitHub Activity</span>
+              <span class="ledger-v">1,702 / yr · SSH Signed</span>
+            </li>
+            <li class="ledger-row">
+              <span class="ledger-k">Upstream OSS</span>
+              <span id="ledger-oss" class="ledger-v ledger-v-highlight">2 Merged · 4 Open</span>
+            </li>
+            <li class="ledger-row">
+              <span class="ledger-k">Public Repos</span>
+              <span id="ledger-repos" class="ledger-v">18 public</span>
+            </li>
+            <li class="ledger-row">
+              <span class="ledger-k">Hugging Face</span>
+              <span id="ledger-hf" class="ledger-v ledger-v-highlight">18,776+ GGUF dl</span>
+            </li>
+            <li class="ledger-row">
+              <span class="ledger-k">Languages</span>
+              <span class="ledger-v">EN · FR · AR · IT</span>
+            </li>
+          </ul>
+          <div class="ledger-foot">
+            <span class="sync-indicator">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="ledger-sync">Verified snapshot · Dec 2026</span>
+            </span>
+            <span>UTC+1 / CET</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section id="skills">
-      <div class="sec-title">Core Engineering Stack</div>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h4>Full-Stack Web, Mobile &amp; Desktop</h4>
-          <div class="pills">
+    <!-- 02 / UPSTREAM OPEN-SOURCE PROOF -->
+    <section id="oss-proof" class="section">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="sec-num">02</span>
+          <h2 class="sec-heading">Upstream Open-Source Proof</h2>
+        </div>
+        <span class="sec-kicker">Verified PRs · Live-Synced with GitHub</span>
+      </div>
+
+      <div id="pr-list" class="pr-ledger">
+        <a class="pr-row" data-pr-key="graphistry/pygraphistry#3406" href="https://github.com/graphistry/pygraphistry/pull/3406" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">graphistry/pygraphistry <span class="pr-num">#3406</span></div>
+          <div><span class="pr-badge" data-state="MERGED">MERGED</span></div>
+          <div class="pr-desc">
+            <strong>Spanner Docker emulator test harness for real DB integration &amp; CI</strong>
+            <span>End-to-end containerized emulator harness merged into upstream CI</span>
+          </div>
+          <div class="pr-stack">Docker · Python</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="graphistry/pygraphistry#3409" href="https://github.com/graphistry/pygraphistry/pull/3409" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">graphistry/pygraphistry <span class="pr-num">#3409</span></div>
+          <div><span class="pr-badge" data-state="MERGED">MERGED</span></div>
+          <div class="pr-desc">
+            <strong>Fix init_spanner_client() argument order bug (#3408) + SDK-free unit tests</strong>
+            <span>100% changed-line coverage via stdlib sys.modules stubbing; merged upstream</span>
+          </div>
+          <div class="pr-stack">Python · Testing</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="NVIDIA/aicr#4788" href="https://github.com/NVIDIA/aicr/pull/4788" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">NVIDIA/aicr <span class="pr-num">#4788</span></div>
+          <div><span class="pr-badge" data-state="OPEN">OPEN</span></div>
+          <div class="pr-desc">
+            <strong>Preserve nodewright ServiceMonitor in Fleet HelmOp recipe &amp; validator handling</strong>
+            <span>Fixes Helm upgrade compatibility (#4785); independently reproduced &amp; validated</span>
+          </div>
+          <div class="pr-stack">Go · Kubernetes</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="nats-io/nats-server#9151" href="https://github.com/nats-io/nats-server/pull/9151" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">nats-io/nats-server <span class="pr-num">#9151</span></div>
+          <div><span class="pr-badge" data-state="OPEN">OPEN</span></div>
+          <div class="pr-desc">
+            <strong>Fix JetStream wildcard expected-last-subject OCC checks in pre-proposal batching</strong>
+            <span>O(1) hot path benchmarked at 26.75 ns/op, 0 allocs/op (#9146)</span>
+          </div>
+          <div class="pr-stack">Go · Distributed Systems</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="atuinsh/atuin#5114" href="https://github.com/atuinsh/atuin/pull/5114" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">atuinsh/atuin <span class="pr-num">#5114</span></div>
+          <div><span class="pr-badge" data-state="OPEN">OPEN</span></div>
+          <div class="pr-desc">
+            <strong>Add --workspace, --since, --exclude-subagents, --this-host &amp; --role to threads search</strong>
+            <span>763/763 workspace tests passing, zero-warning clippy, Greptile 5/5 (#4954)</span>
+          </div>
+          <div class="pr-stack">Rust · SQLite</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="graphistry/pygraphistry#3413" href="https://github.com/graphistry/pygraphistry/pull/3413" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">graphistry/pygraphistry <span class="pr-num">#3413</span></div>
+          <div><span class="pr-badge" data-state="DRAFT">DRAFT</span></div>
+          <div class="pr-desc">
+            <strong>Preserve 64-bit integer payloads across pandas nullable joins &amp; extend CI merge guard</strong>
+            <span>Guards silent float64 precision loss (#3359) + strict CI boundary/type hygiene</span>
+          </div>
+          <div class="pr-stack">Python · Pandas</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- DYNAMIC WORK STACK (Reorders cleanly under ?lens=fullstack) -->
+    <div class="work-stack">
+      <!-- 03 / FLAGSHIP OPEN-SOURCE SYSTEMS -->
+      <section id="systems" class="section section-oss">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="sec-num">03</span>
+            <h2 class="sec-heading">Flagship Open-Source Systems</h2>
+          </div>
+          <span class="sec-kicker">06 Pinned Repositories · MIT Licensed · SSH Signed</span>
+        </div>
+
+        <div id="oss-grid" class="editorial-grid">
+          <article class="project-card" data-repo="llamacpp-manager" data-lenses="systems">
+            <div class="card-meta-top">
+              <span class="card-index">01 / RUST</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">Rust</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-12-30</span>
+              </span>
+            </div>
+            <h3 class="card-title">llamacpp-manager</h3>
+            <p class="card-summary">Single-binary Rust CLI &amp; live TUI for llama.cpp — manages release builds, model presets, and launchd/systemd user services across macOS &amp; Linux.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-llamacpp-manager">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/llamacpp-manager" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-llamacpp-manager" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Single Rust binary → GitHub release fetcher &amp; build switcher → TOML preset registry → launchd (macOS) / systemd --user (Linux) service controller + live Ratatui dashboard.</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>Eliminates Python/shell wrapper drift by owning binary lifecycle, --home data isolation, health probing, and log inspection in one self-contained executable.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>34/34 unit &amp; integration tests passing with --features tui, zero-warning cargo clippy (-D warnings), MIT licensed, SSH-signed commits.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-repo="ai-employee-control-plane" data-lenses="systems,fullstack">
+            <div class="card-meta-top">
+              <span class="card-index">02 / TYPESCRIPT · PROXMOX</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">TypeScript</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-12-30</span>
+              </span>
+            </div>
+            <h3 class="card-title">ai-employee-control-plane</h3>
+            <p class="card-summary">Self-hosted TypeScript control plane orchestrating OpenCode AI employees inside isolated Proxmox LXC containers with React UI, RBAC/OIDC, sandboxes &amp; cost metering.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-ai-employee-control-plane">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/ai-employee-control-plane" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-ai-employee-control-plane" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Proxmox VE host (vmbr1 NAT) + Golden Ubuntu/OpenCode LXC image (~30s clone &amp; enroll) ↔ Docker control plane (Postgres, Redis, TypeScript API, React dashboard) + isolated preview sandbox LXC.</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>CEO objective decomposes into a parallel DAG with retries, model fallback, per-project token/cost budgets (pausing dispatch on cap), GPU-aware placement, and RBAC/OIDC audit logs.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>Full TypeScript strict builds passing across control API (Prisma + tsc) and React/Vite dashboard; all infra shell scripts verified via bash -n; MIT licensed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-repo="hfd" data-lenses="systems">
+            <div class="card-meta-top">
+              <span class="card-index">03 / RUST</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">Rust</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-10-15</span>
+              </span>
+            </div>
+            <h3 class="card-title">hfd</h3>
+            <p class="card-summary">High-speed parallel Hugging Face model &amp; dataset downloader in Rust with crash-safe resume, streaming SHA-256 verification, and interactive GGUF quantization picker.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-hfd">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/hfd" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-hfd" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Async Rust engine → up to 64 concurrent HTTP Range workers per file → lock-free positional I/O + .hfd-part sidecar bitmap → LFS SHA-256 stream verifier + live TUI speedometer.</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>Replaces fragile single-stream downloads with deterministic chunk resumption across reboots/network drops, plus RAM estimation &amp; quality scoring for GGUF quantization selection.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>Single static Rust binary supporting private/gated HF tokens, mirrors, HTTP/SOCKS5 proxies, and full dataset repositories; MIT licensed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-repo="lintop" data-lenses="systems">
+            <div class="card-meta-top">
+              <span class="card-index">04 / GO · LINUX</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">Go</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-09-18</span>
+              </span>
+            </div>
+            <h3 class="card-title">lintop</h3>
+            <p class="card-summary">Daemonless Linux terminal system monitor in Go uniting /proc, /sys, RAPL &amp; hwmon telemetry with live NVIDIA, AMD, and Intel GPU utilization, VRAM, clocks &amp; thermals.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-lintop">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/lintop" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-lintop" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Zero-daemon Go 1.25+ binary reading kernel /proc, /sys, RAPL, hwmon &amp; nvidia-smi interfaces → terminal TUI + structured exporters (JSON, YAML, XML, CSV, Prometheus).</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>Unifies htop, nvtop, and powermetrics into one lightweight binary for production Linux GPU hosts without requiring root background agents or container sidecars.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>Supports multi-vendor NVIDIA/AMD/Intel GPU telemetry plus built-in Prometheus metrics endpoint for alerting &amp; dashboards; MIT licensed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-repo="opencode-reach" data-lenses="fullstack,systems">
+            <div class="card-meta-top">
+              <span class="card-index">05 / NODE.JS · MCP</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">JavaScript</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-12-30</span>
+              </span>
+            </div>
+            <h3 class="card-title">opencode-reach</h3>
+            <p class="card-summary">Zero-dependency Node.js Chrome DevTools Protocol &amp; Linux AT-SPI/Wayland desktop automation (CLI + MCP server) built for AI coding agents.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-opencode-reach">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/opencode-reach" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-opencode-reach" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Zero-dep Node.js runtime ↔ Chrome DevTools Protocol (CDP) &amp; Linux AT-SPI accessibility tree → unified CLI + MCP server wired into Claude Code, OpenCode, Codex, Gemini CLI &amp; Cursor.</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>Drives real browsers and desktop apps via structural accessibility &amp; DOM nodes instead of brittle pixel-guessing, with clean teardown handling and zero third-party npm packages.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>11/11 automated tests including headless Chrome E2E passing on Node 24; all 11 source modules verified clean; MIT licensed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-repo="mia" data-lenses="systems">
+            <div class="card-meta-top">
+              <span class="card-index">06 / PYTHON · EXL3</span>
+              <span class="card-meta-tags">
+                <span class="meta-chip" data-field="lang">Python</span>
+                <span class="meta-chip">MIT</span>
+                <span class="meta-chip meta-stars" data-field="stars"></span>
+                <span data-field="pushed">2026-12-30</span>
+              </span>
+            </div>
+            <h3 class="card-title">mia</h3>
+            <p class="card-summary">One-command local serving stack for Qwen3.8-27B using EXL3 quantization and speculative decoding — OpenAI-compatible API, SSE streaming, tool calling, 262K context.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-mia">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <a class="card-link" href="https://github.com/iamhsouna/mia" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <dl id="spec-mia" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Architecture</dt><dd>Single launch entrypoint → EXL3 model + speculative draft engine → OpenAI-compatible HTTP/SSE server with tool-call parser, request validation &amp; decode benchmarking suite.</dd></div>
+              <div class="spec-item"><dt>Engineering Decisions</dt><dd>Packages production local 27B-parameter inference (262K context, tool calling, SSE holdback buffering) into reproducible shell + Python tooling with zero hardcoded host paths.</dd></div>
+              <div class="spec-item"><dt>Verified Proof</dt><dd>22/22 unit tests passing across serve_openai.py and bench_decode.py, zero ruff lint errors, zero shellcheck warnings; MIT licensed.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div id="companion-row" class="companion-strip" aria-label="Additional public projects">
+          <a class="companion-item" href="https://github.com/iamhsouna/deepctl" target="_blank" rel="noopener noreferrer">
+            <div class="companion-top"><span class="companion-name">deepctl ↗</span><span class="companion-stack">Python</span></div>
+            <p class="companion-desc">CLI for Deeper Connect (AtomOS 2.x) — IP rotation, tunnels &amp; smart routing (16/16 tests, CI Py 3.10–3.13).</p>
+          </a>
+          <a class="companion-item" href="https://github.com/iamhsouna/lyra" target="_blank" rel="noopener noreferrer">
+            <div class="companion-top"><span class="companion-name">lyra ↗</span><span class="companion-stack">Rust</span></div>
+            <p class="companion-desc">Local GPU song generation studio sharing one Rust core across both terminal TUI and web UI.</p>
+          </a>
+          <a class="companion-item" href="https://github.com/iamhsouna/bouzid-fm" target="_blank" rel="noopener noreferrer">
+            <div class="companion-top"><span class="companion-name">bouzid-fm ↗</span><span class="companion-stack">Python</span></div>
+            <p class="companion-desc">Self-hosted AI radio broadcast pipeline integrating content generation, TTS, AzuraCast &amp; ops panel.</p>
+          </a>
+          <a class="companion-item" href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener noreferrer">
+            <div class="companion-top"><span class="companion-name">GGUF Models ↗</span><span class="companion-stack">Hugging Face</span></div>
+            <p id="hf-companion-desc" class="companion-desc">Quantized GGUF model releases with VRAM budgeting &amp; local serving notes — 18,776+ all-time downloads.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 04 / COMMERCIAL & PRODUCTION PLATFORMS -->
+      <section id="platforms" class="section section-commercial">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="sec-num">04</span>
+            <h2 class="sec-heading">Commercial &amp; Production Platforms</h2>
+          </div>
+          <span class="sec-kicker">End-to-End Full-Stack Ownership · Private Client &amp; Founder Work</span>
+        </div>
+
+        <div id="commercial-grid" class="editorial-grid">
+          <article class="project-card" data-lenses="fullstack">
+            <div class="card-meta-top">
+              <span class="card-index">01 / FOUNDER &amp; TECH LEAD</span>
+              <span class="card-meta-tags"><span class="meta-chip">Production</span></span>
+            </div>
+            <h3 class="card-title">TANIT TRAVEL — Bilingual UAE/GCC Visa &amp; Booking SaaS</h3>
+            <p class="card-summary">End-to-end travel and UAE/GCC visa processing SaaS with isolated customer, agent, and admin portals, RBAC workflows, document pipelines, and native English/Arabic RTL UX.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-tanit">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <span class="card-stack-note">Next.js · Prisma · PostgreSQL · Docker</span>
+            </div>
+            <dl id="spec-tanit" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Role &amp; Scope</dt><dd>Founder &amp; sole technical architect owning database modeling, authentication, multi-role workflows, document ingestion, and containerized production operations.</dd></div>
+              <div class="spec-item"><dt>System Topology</dt><dd>Next.js TypeScript full-stack app + Prisma ORM + PostgreSQL running in Docker behind Nginx/TLS with bilingual LTR/RTL layouts.</dd></div>
+              <div class="spec-item"><dt>Key Engineering Decisions</dt><dd>Separated customer, B2B agent, and internal compliance views via strict RBAC state transitions to eliminate manual spreadsheet visa tracking.</dd></div>
+              <div class="spec-item"><dt>Core Stack</dt><dd>TypeScript, Next.js, Prisma, PostgreSQL, Docker, RTL i18n.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-lenses="fullstack">
+            <div class="card-meta-top">
+              <span class="card-index">02 / FULL-STACK &amp; MOBILE</span>
+              <span class="card-meta-tags"><span class="meta-chip">Production</span></span>
+            </div>
+            <h3 class="card-title">Geospatial Delivery Platform &amp; 3 Flutter Mobile Apps</h3>
+            <p class="card-summary">Real-time PostGIS spatial dispatch backend, web merchant console, and three dedicated Flutter apps (Customer, Courier, Merchant) with bilingual French/Arabic UX and COD settlement.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-delivery">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <span class="card-stack-note">NestJS · PostGIS · WebSockets · Flutter</span>
+            </div>
+            <dl id="spec-delivery" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Role &amp; Scope</dt><dd>End-to-end backend, web console, and cross-platform Flutter engineering from spatial schema design to live courier dispatch.</dd></div>
+              <div class="spec-item"><dt>System Topology</dt><dd>NestJS API + PostgreSQL/PostGIS spatial indexing + WebSocket dispatch events serving web merchant console and 3 Flutter mobile clients.</dd></div>
+              <div class="spec-item"><dt>Key Engineering Decisions</dt><dd>Used PostGIS geofencing and real-time socket fanout for proximity courier assignment and cash-on-delivery ledger reconciliation.</dd></div>
+              <div class="spec-item"><dt>Core Stack</dt><dd>TypeScript, NestJS, PostgreSQL/PostGIS, WebSockets, Flutter, Dart.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-lenses="fullstack,systems">
+            <div class="card-meta-top">
+              <span class="card-index">03 / DESKTOP SYSTEMS</span>
+              <span class="card-meta-tags"><span class="meta-chip">Production</span></span>
+            </div>
+            <h3 class="card-title">Offline-First Retail POS &amp; Inventory Desktop Suite</h3>
+            <p class="card-summary">Cross-platform touchscreen point-of-sale application with zero-downtime offline SQLite persistence, legacy MySQL migration, barcode scanning, inventory ledgers, and thermal receipt printing.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-pos">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <span class="card-stack-note">Rust · Tauri v2 · TypeScript · SQLite</span>
+            </div>
+            <dl id="spec-pos" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Role &amp; Scope</dt><dd>Architecture, Rust backend commands, touchscreen frontend, thermal printer integration, and legacy MySQL-to-SQLite data migration.</dd></div>
+              <div class="spec-item"><dt>System Topology</dt><dd>Tauri v2 native desktop shell with Rust core executing local SQLite transactions and direct ESC/POS thermal receipt output.</dd></div>
+              <div class="spec-item"><dt>Key Engineering Decisions</dt><dd>Chose local-first SQLite + Rust over Electron/cloud POS so checkout counters keep operating at sub-millisecond latency during internet outages.</dd></div>
+              <div class="spec-item"><dt>Core Stack</dt><dd>Rust, Tauri v2, TypeScript, SQLite, MySQL Migration.</dd></div>
+            </dl>
+          </article>
+
+          <article class="project-card" data-lenses="fullstack,systems">
+            <div class="card-meta-top">
+              <span class="card-index">04 / BACKEND &amp; OPS</span>
+              <span class="card-meta-tags"><span class="meta-chip">Production</span></span>
+            </div>
+            <h3 class="card-title">Multi-Tenant B2B Transaction Runtime &amp; Ops Automation</h3>
+            <p class="card-summary">High-concurrency multi-tenant backend handling transactional ledger settlement, tenant provisioning, real-time operator dashboards, and two-way Telegram support/operations bots.</p>
+            <div class="card-actions">
+              <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-b2b">
+                <span>Inspect Spec</span><span class="spec-caret" aria-hidden="true">↓</span>
+              </button>
+              <span class="card-stack-note">Node.js · TypeScript · PHP · PostgreSQL</span>
+            </div>
+            <dl id="spec-b2b" class="spec-drawer" hidden>
+              <div class="spec-item"><dt>Role &amp; Scope</dt><dd>Full backend architecture, SQL ledger consistency, multi-tenant isolation, admin observability, and automated Telegram ops workflows.</dd></div>
+              <div class="spec-item"><dt>System Topology</dt><dd>Multi-tenant Node.js/TypeScript &amp; PHP API services backed by PostgreSQL transactional ledgers + WebSocket dashboards + Telegram bot workers.</dd></div>
+              <div class="spec-item"><dt>Key Engineering Decisions</dt><dd>Enforced strict transactional boundaries on balance/ledger writes and automated tier-1 operator alerts directly via two-way Telegram bots.</dd></div>
+              <div class="spec-item"><dt>Core Stack</dt><dd>Node.js, TypeScript, PHP, PostgreSQL, REST &amp; WebSockets, Linux.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- 05 / CAPABILITIES MATRIX & TIMELINE -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="sec-num">05</span>
+          <h2 class="sec-heading">Capabilities &amp; Experience</h2>
+        </div>
+        <span class="sec-kicker">Full Stack to Bare Metal · 2008 — 2026</span>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-cell" data-cap-lens="fullstack">
+          <h3>Full-Stack Web, Mobile &amp; Desktop</h3>
+          <div class="pill-list">
             <span class="pill">TypeScript</span><span class="pill">Next.js</span><span class="pill">React</span><span class="pill">NestJS</span><span class="pill">Node.js</span><span class="pill">PHP</span><span class="pill">Flutter</span><span class="pill">Tauri v2</span><span class="pill">RTL / i18n</span><span class="pill">REST &amp; WebSockets</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h4>Languages, Databases &amp; Architecture</h4>
-          <div class="pills">
+        <div class="cap-cell" data-cap-lens="both">
+          <h3>Languages, Databases &amp; Architecture</h3>
+          <div class="pill-list">
             <span class="pill">Rust</span><span class="pill">Go</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">PostgreSQL</span><span class="pill">PostGIS</span><span class="pill">MySQL</span><span class="pill">SQLite</span><span class="pill">Prisma</span><span class="pill">Multi-Tenant SaaS</span><span class="pill">GitHub Actions</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h4>Linux, Virtualization &amp; Cloud</h4>
-          <div class="pills">
+        <div class="cap-cell" data-cap-lens="systems">
+          <h3>Linux, Virtualization &amp; Cloud</h3>
+          <div class="pill-list">
             <span class="pill">Debian / Ubuntu</span><span class="pill">Proxmox VE</span><span class="pill">KVM &amp; LXC</span><span class="pill">Docker</span><span class="pill">systemd</span><span class="pill">Nginx</span><span class="pill">AWS EC2 / SES</span><span class="pill">Cloudflare</span><span class="pill">TCP/IP · DNS · TLS</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h4>AI &amp; GPU Inference Infrastructure</h4>
-          <div class="pills">
-            <span class="pill">NVIDIA CUDA</span><span class="pill">Apple Silicon</span><span class="pill">llama.cpp</span><span class="pill">vLLM</span><span class="pill">GGUF Quantization</span><span class="pill">Hugging Face Hub</span><span class="pill">Containerized AI Agents</span>
+        <div class="cap-cell" data-cap-lens="systems">
+          <h3>AI &amp; GPU Inference Infrastructure</h3>
+          <div class="pill-list">
+            <span class="pill">NVIDIA CUDA</span><span class="pill">Apple Silicon</span><span class="pill">llama.cpp</span><span class="pill">vLLM</span><span class="pill">EXL3 &amp; Speculative Decode</span><span class="pill">GGUF Quantization</span><span class="pill">Hugging Face Hub</span><span class="pill">MCP / AI Agents</span>
           </div>
         </div>
       </div>
+
+      <div id="experience" class="timeline" aria-label="Career timeline">
+        <article class="timeline-row">
+          <div class="timeline-period">2019 — Present</div>
+          <div>
+            <h3 class="timeline-role">Senior Independent Full-Stack Software Engineer &amp; Linux Systems Architect</h3>
+            <div class="timeline-org">Self-Employed · Tunisia (Remote UTC+1 / CET)</div>
+            <ul class="timeline-bullets">
+              <li>Designed, built, and shipped full-stack web, mobile, and desktop software in TypeScript (Next.js, NestJS), PHP, Flutter, and Rust/Tauri backed by PostgreSQL/PostGIS, MySQL, and SQLite.</li>
+              <li>Architected hardened Linux/Proxmox VE/Docker environments, multi-node AI agent control planes, and local GPU inference stacks (llama.cpp, vLLM, EXL3, CUDA) plus 18,776+ all-time Hugging Face GGUF downloads.</li>
+              <li>Contributed verified upstream fixes &amp; test harnesses to Graphistry (2 merged PRs), NVIDIA AICR, NATS Server, and Atuin alongside public Rust, Go, and Python developer tools.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-row">
+          <div class="timeline-period">2021 — Present</div>
+          <div>
+            <h3 class="timeline-role">Founder &amp; Technical Lead</h3>
+            <div class="timeline-org">TANIT TRAVEL · Dubai, UAE</div>
+            <ul class="timeline-bullets">
+              <li>Engineered the bilingual customer, agent, and admin UAE/GCC visa processing platform (Next.js, TypeScript, Prisma, PostgreSQL, Docker, RTL Arabic/English) and led supplier &amp; international customer operations.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-row">
+          <div class="timeline-period">2008 — 2019</div>
+          <div>
+            <h3 class="timeline-role">Web Developer &amp; IT Infrastructure Technician</h3>
+            <div class="timeline-org">Independent Consulting · Tunisia</div>
+            <ul class="timeline-bullets">
+              <li>Built and maintained PHP/MySQL client web applications, designed business LAN/WLAN networks, and administered Linux and Windows servers over an 11-year foundation.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="experience">
-      <div class="sec-title">Experience</div>
-      <div class="exp-list">
-        <div class="exp-card">
-          <div class="exp-top"><h3>Senior Independent Full-Stack Software Engineer &amp; Linux Systems Architect</h3><span>2019 – Present</span></div>
-          <div class="exp-org">Self-Employed · Tunisia (Remote CET / UTC+1)</div>
-          <ul>
-            <li>Designed, built, and shipped full-stack web, mobile, and desktop applications in TypeScript (Next.js, NestJS), PHP, Flutter, and Rust/Tauri backed by PostgreSQL/PostGIS, MySQL, and SQLite.</li>
-            <li>Engineered multi-tenant B2B transaction backends, spatial dispatch APIs, offline retail POS systems, and automated Telegram customer-support/ops bots with full ownership from SQL schema to CI/CD.</li>
-            <li>Architected hardened Linux/Proxmox VE/Docker production environments and local GPU AI inference stacks (llama.cpp, vLLM, CUDA), plus public Rust &amp; Go developer tools (hfd, lintop, lyra) and 5,367+ GGUF model downloads.</li>
-          </ul>
+    <!-- 06 / INTERNATIONAL MOBILITY EXPLORER -->
+    <section id="mobility" class="section">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="sec-num">06</span>
+          <h2 class="sec-heading">International Mobility</h2>
         </div>
-        <div class="exp-card">
-          <div class="exp-top"><h3>Founder &amp; Technical Lead</h3><span>2021 – Present</span></div>
-          <div class="exp-org">TANIT TRAVEL · Dubai, UAE</div>
-          <ul>
-            <li>Built the customer, agent, and admin UAE/GCC visa processing platform (Next.js, TypeScript, Prisma, PostgreSQL, Docker, RTL Arabic/English) and led supplier, booking, and international customer operations.</li>
-          </ul>
+        <span class="sec-kicker">Experience-Based Work Authorization · Zero Degree Blocker</span>
+      </div>
+
+      <div class="mobility-shell">
+        <div class="mobility-tabs" role="tablist" aria-label="Work authorization pathways by region">
+          <button class="mobility-tab" type="button" role="tab" id="tab-germany" aria-controls="mobility-panel" aria-selected="true" data-track="germany">Germany</button>
+          <button class="mobility-tab" type="button" role="tab" id="tab-netherlands" aria-controls="mobility-panel" aria-selected="false" data-track="netherlands">Netherlands</button>
+          <button class="mobility-tab" type="button" role="tab" id="tab-canada" aria-controls="mobility-panel" aria-selected="false" data-track="canada">Canada (C16)</button>
+          <button class="mobility-tab" type="button" role="tab" id="tab-france" aria-controls="mobility-panel" aria-selected="false" data-track="france">France</button>
+          <button class="mobility-tab" type="button" role="tab" id="tab-malta-italy" aria-controls="mobility-panel" aria-selected="false" data-track="malta-italy">Malta &amp; Italy</button>
+          <button class="mobility-tab" type="button" role="tab" id="tab-uae-remote" aria-controls="mobility-panel" aria-selected="false" data-track="uae-remote">UAE &amp; Remote B2B</button>
         </div>
-        <div class="exp-card">
-          <div class="exp-top"><h3>Web Developer &amp; IT Infrastructure Technician</h3><span>2008 – 2019</span></div>
-          <div class="exp-org">Independent Consulting · Tunisia</div>
-          <ul>
-            <li>Built and maintained PHP/MySQL client web applications, designed business LAN/WLAN networks, and administered Linux/Windows servers and workstations for over a decade.</li>
-          </ul>
+
+        <div id="mobility-panel" class="mobility-panel" role="tabpanel" aria-labelledby="tab-germany">
+          <div class="mobility-header">
+            <div>
+              <h3 id="mob-country" class="mobility-country">Germany</h3>
+              <div id="mob-pathway" class="mobility-pathway">EU Blue Card IT Specialist (§ 18g Abs. 2 AufenthG) + § 81a Fast-Track</div>
+            </div>
+            <button id="copy-hr-summary" class="btn btn-copy" type="button">Copy HR Summary</button>
+          </div>
+          <dl class="mobility-facts">
+            <div class="mobility-fact">
+              <dt>Degree Requirement</dt>
+              <dd id="mob-degree">None required — eligible via 18 years documented IT experience</dd>
+            </div>
+            <div class="mobility-fact">
+              <dt>Key Advantage</dt>
+              <dd id="mob-advantage">No university degree and no German language certificate required for IT specialists; fast-track employer acceleration available under § 81a.</dd>
+            </div>
+            <div id="mob-timeline-wrap" class="mobility-fact">
+              <dt>Processing Track</dt>
+              <dd id="mob-timeline">Accelerated via § 81a Fast-Track</dd>
+            </div>
+            <div id="mob-fee-wrap" class="mobility-fact" hidden>
+              <dt>Statutory Employer Fee</dt>
+              <dd id="mob-fee"></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="mobility">
-      <div class="sec-title">Straightforward International Work Authorization (Experience-Based · No Degree Blocker)</div>
-      <div class="visa-grid">
-        <div class="visa-card">
-          <h4>Germany — EU Blue Card IT Specialist</h4>
-          <p><strong>§ 18g Abs. 2 AufenthG</strong> (17+ yrs documented IT experience — no university degree or German required) + <strong>§ 81a Fast-Track</strong>.</p>
+    <!-- 07 / TAILORED 1-PAGE CVs -->
+    <section id="cvs" class="section">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="sec-num">07</span>
+          <h2 class="sec-heading">Tailored 1-Page CVs</h2>
         </div>
-        <div class="visa-card">
-          <h4>Netherlands &amp; Malta — Fast EU Tracks</h4>
-          <p><strong>Netherlands IND Recognised Sponsor</strong> (2-week approval, no degree required) · <strong>Malta SEI / KEI</strong> (5–15 business days, 3+ yrs IT experience).</p>
-        </div>
-        <div class="visa-card">
-          <h4>Canada — Francophone Mobility (C16)</h4>
-          <p><strong>LMIA-Exempt</strong> outside Quebec ($230 CAD employer fee only, 2-week Global Skills Strategy processing for TEER 1 IT roles).</p>
-        </div>
-        <div class="visa-card">
-          <h4>France &amp; Italy — Bilateral &amp; Blue Card</h4>
-          <p><strong>France</strong> 2008 Tunisia bilateral IT list (no labor market test) &amp; Talent Carte Bleue (M1801/M1802) · <strong>Italy</strong> Carta Blu UE (3+ yrs ICT).</p>
-        </div>
-        <div class="visa-card">
-          <h4>UAE &amp; GCC — Rapid Deployment</h4>
-          <p>Prior Dubai founder &amp; UAE licence holder; fluent English, native Arabic, professional French; fast 2–6 week Free Zone onboarding.</p>
-        </div>
-        <div class="visa-card">
-          <h4>Remote B2B — Start Immediately</h4>
-          <p>Based in CET (UTC+1 — identical to Paris, Berlin, Amsterdam, Zurich). Zero-friction remote contract onboarding available immediately.</p>
-        </div>
+        <span class="sec-kicker">Direct PDF Download · Ready for ATS &amp; Engineering Teams</span>
       </div>
-    </section>
 
-    <section id="cvs">
-      <div class="sec-title">Download 1-Page Tailored CVs (PDF)</div>
       <div class="cv-grid">
-        <a class="btn" href="/cv/Hsouna-Zinoubi-FullStack-iGaming-EN.pdf" target="_blank">📄 Senior Full-Stack &amp; Multi-Tenant Systems CV (English)</a>
-        <a class="btn" href="/cv/Hsouna-Zinoubi-AI-Linux-Infra-EN.pdf" target="_blank">📄 Linux Systems &amp; AI Infrastructure CV (English)</a>
-        <a class="btn" href="/cv/Hsouna-Zinoubi-IT-DACH-EN.pdf" target="_blank">📄 Germany / DACH EU Blue Card IT Specialist CV (English)</a>
-        <a class="btn" href="/cv/Hsouna-Zinoubi-IT-FR.pdf" target="_blank">📄 CV Ingénieur Full-Stack, Systèmes Linux &amp; IA (Français)</a>
+        <a class="cv-card" data-cv-id="fullstack" href="/cv/Hsouna-Zinoubi-FullStack-Systems-EN.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="cv-title-row">
+              <span class="cv-title">Senior Full-Stack &amp; Multi-Tenant Systems</span>
+              <span class="cv-lang">EN</span>
+              <span class="cv-rec-tag">Recommended</span>
+            </div>
+            <div class="cv-sub">TypeScript, Next.js, NestJS, PHP, PostgreSQL/PostGIS, Flutter, Rust/Tauri</div>
+          </div>
+          <span class="cv-action">PDF ↗</span>
+        </a>
+
+        <a class="cv-card" data-cv-id="ai-linux" href="/cv/Hsouna-Zinoubi-AI-Linux-Infra-EN.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="cv-title-row">
+              <span class="cv-title">Linux Systems &amp; AI Infrastructure</span>
+              <span class="cv-lang">EN</span>
+              <span class="cv-rec-tag">Recommended</span>
+            </div>
+            <div class="cv-sub">Debian/Ubuntu, Proxmox VE, Docker, Rust, Go, CUDA, llama.cpp, vLLM, GGUF</div>
+          </div>
+          <span class="cv-action">PDF ↗</span>
+        </a>
+
+        <a class="cv-card" data-cv-id="dach" href="/cv/Hsouna-Zinoubi-IT-DACH-EN.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="cv-title-row">
+              <span class="cv-title">Germany / DACH — EU Blue Card IT Specialist</span>
+              <span class="cv-lang">EN</span>
+              <span class="cv-rec-tag">Recommended</span>
+            </div>
+            <div class="cv-sub">Tailored for § 18g Abs. 2 AufenthG &amp; § 81a Fast-Track hiring teams</div>
+          </div>
+          <span class="cv-action">PDF ↗</span>
+        </a>
+
+        <a class="cv-card" data-cv-id="fr" href="/cv/Hsouna-Zinoubi-IT-FR.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="cv-title-row">
+              <span class="cv-title">Ingénieur Full-Stack, Systèmes Linux &amp; IA</span>
+              <span class="cv-lang">FR</span>
+              <span class="cv-rec-tag">Recommended</span>
+            </div>
+            <div class="cv-sub">France (accord bilatéral 2008) · Canada Mobilité Francophone (C16)</div>
+          </div>
+          <span class="cv-action">PDF ↗</span>
+        </a>
       </div>
     </section>
-
-    <footer>
-      <div>© 2026 Hsouna Zinoubi · Self-taught software &amp; systems engineer since 2008 · Sidi Bouzid, Tunisia (CET)</div>
-      <div><a href="mailto:hsouna@zinoubi.com">hsouna@zinoubi.com</a> · <a href="https://github.com/iamhsouna">GitHub</a> · <a href="https://huggingface.co/iamhsouna">Hugging Face</a></div>
-    </footer>
   </main>
+
+  <footer class="wrap site-footer">
+    <div class="footer-cta">
+      <div class="footer-headline">
+        Available immediately —<br>let’s build something that <em>ships</em>.
+      </div>
+      <div class="footer-links">
+        <a class="btn btn-primary" href="mailto:hsouna@zinoubi.com">hsouna@zinoubi.com</a>
+        <button class="btn btn-copy" type="button" data-copy-email>Copy Email</button>
+        <a class="btn" href="https://wa.me/21652177620" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a class="btn" href="tel:+21652177620">+216 52 177 620</a>
+      </div>
+    </div>
+    <div class="footer-colophon">
+      <span>© 2026 Hsouna Zinoubi · Sidi Bouzid, Tunisia (UTC+1 / CET) · Self-taught since 2008</span>
+      <span>
+        <a href="https://github.com/iamhsouna" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://huggingface.co/iamhsouna" target="_blank" rel="noopener noreferrer">Hugging Face</a> ·
+        <a href="mailto:hsouna@zinoubi.com">Email</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ⌘K Swiss Command Launcher -->
+  <div id="cmdk-backdrop" class="cmdk-backdrop" hidden>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdk-label">
+      <div class="cmdk-input-row">
+        <span id="cmdk-label" class="cmdk-prompt">&gt;_</span>
+        <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" placeholder="Type a command (prs, repos, visa de, lens systems, email, whoami)...">
+        <button id="cmdk-close" class="cmdk-esc" type="button" aria-label="Close command palette">ESC</button>
+      </div>
+      <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Available commands"></ul>
+      <div id="cmdk-preview" class="cmdk-preview" hidden></div>
+      <div class="cmdk-foot">
+        <span>↑↓ navigate · ↵ run · esc close</span>
+        <span>Press / anywhere</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/app.js"></script>
 </body>
 </html>
