@@ -7,6 +7,7 @@ import {
   parseCommandQuery,
   readFreshCache,
   writeCache,
+  mergeLivePayloads,
   formatTunisClock,
   isEditableTarget,
 } from "./logic.js";
@@ -87,8 +88,8 @@ function syncThemeButton() {
       isDark ? "Switch to Swiss Paper light theme" : "Switch to Obsidian dark theme"
     );
   }
-  if (moon) moon.hidden = isDark;
-  if (sun) sun.hidden = !isDark;
+  if (moon) moon.toggleAttribute("hidden", isDark);
+  if (sun) sun.toggleAttribute("hidden", !isDark);
 }
 
 function toggleTheme() {
@@ -129,6 +130,19 @@ function applyLens(rawLens, { updateUrl = true, announce = false } = {}) {
   document.querySelectorAll("[data-lens-btn]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lensBtn === result.lens));
   });
+
+  // Reorder Sections 03 / 04 in DOM so WCAG focus order matches visual order
+  const workStack = document.querySelector(".work-stack");
+  const ossSec = document.getElementById("systems");
+  const commSec = document.getElementById("platforms");
+  if (workStack && ossSec && commSec) {
+    const ordered = result.sectionOrder[0] === "commercial" ? [commSec, ossSec] : [ossSec, commSec];
+    ordered.forEach((sec, idx) => {
+      workStack.appendChild(sec);
+      const numEl = sec.querySelector(".sec-num");
+      if (numEl) numEl.textContent = idx === 0 ? "03" : "04";
+    });
+  }
 
   // Reorder and emphasize flagship OSS cards
   const ossGrid = document.getElementById("oss-grid");
@@ -399,8 +413,20 @@ async function initLiveSync() {
 
   const cached = readFreshCache(storage, CACHE_KEY, now, CACHE_TTL_MS);
   if (cached) {
-    applyLivePayload(cached, `Live synced · ${formatTunisClock(new Date(cached.syncedAt || now))}`);
+    const prefix = cached.syncQuality === "partial" ? "Partial sync" : "Live synced";
+    applyLivePayload(cached, `${prefix} · ${formatTunisClock(new Date(cached.syncedAt || now))}`);
     return;
+  }
+
+  // Read any stale previous snapshot so transient single-source failures do not clobber valid data
+  let stalePrev = null;
+  if (storage && typeof storage.getItem === "function") {
+    try {
+      const raw = storage.getItem(CACHE_KEY);
+      if (raw) stalePrev = JSON.parse(raw)?.data ?? null;
+    } catch {
+      stalePrev = null;
+    }
   }
 
   const prUrls = SITE_DATA.pullRequests.map((pr) => ({
@@ -437,16 +463,16 @@ async function initLiveSync() {
 
   if (!anyLiveHit) return;
 
-  const payload = {
-    syncedAt: now,
-    publicRepos: user && typeof user.public_repos === "number" ? user.public_repos : SITE_DATA.baselineMetrics.publicRepos,
-    repos: Array.isArray(repos) ? repos : [],
-    hfModels: Array.isArray(hfModels) ? hfModels : [],
-    prs,
-  };
+  const { payload, syncQuality } = mergeLivePayloads(
+    stalePrev,
+    { user, repos, hfModels, prs },
+    SITE_DATA.baselineMetrics.publicRepos,
+    now
+  );
 
   writeCache(storage, CACHE_KEY, payload, now);
-  applyLivePayload(payload, `Live synced · ${formatTunisClock(new Date(now))}`);
+  const labelPrefix = syncQuality === "live" ? "Live synced" : "Partial sync";
+  applyLivePayload(payload, `${labelPrefix} · ${formatTunisClock(new Date(now))}`);
 }
 
 /* --------------------------------------------------------------------------
@@ -487,13 +513,18 @@ function renderCmdkPreview(mode) {
   preview.hidden = false;
 }
 
-function closeCmdk() {
+function closeCmdk({ restoreFocus = true } = {}) {
   const backdrop = document.getElementById("cmdk-backdrop");
   if (!backdrop || backdrop.hidden) return;
   backdrop.hidden = true;
   renderCmdkPreview(null);
-  if (lastFocusedBeforeCmdk && typeof lastFocusedBeforeCmdk.focus === "function") {
-    lastFocusedBeforeCmdk.focus();
+  const opener = lastFocusedBeforeCmdk;
+  lastFocusedBeforeCmdk = null;
+  if (restoreFocus && opener && typeof opener.focus === "function") {
+    // Defer focus restore past the current Enter keyup/click cycle so #cmdk-open is never re-triggered
+    requestAnimationFrame(() => {
+      opener.focus({ preventScroll: true });
+    });
   }
 }
 
@@ -505,7 +536,8 @@ function executeCmdkAction(action) {
     return;
   }
 
-  closeCmdk();
+  const isNavAction = action.type === "visa" || action.type === "scroll";
+  closeCmdk({ restoreFocus: !isNavAction });
 
   if (action.type === "copy-email") {
     copyText(SITE_DATA.profile.email, `Copied ${SITE_DATA.profile.email}`);
@@ -526,18 +558,28 @@ function executeCmdkAction(action) {
     selectMobilityTrack(action.value);
     const sec = document.getElementById("mobility");
     if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    const tab = document.getElementById(`tab-${action.value}`);
+    if (tab) {
+      requestAnimationFrame(() => tab.focus({ preventScroll: true }));
+    }
     showToast(`Mobility: ${action.value.toUpperCase()}`);
     return;
   }
 
   if (action.type === "scroll" && action.target) {
     const el = document.querySelector(action.target);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    }
   }
 }
 
 function renderCmdkList(query = "") {
   const list = document.getElementById("cmdk-list");
+  const input = document.getElementById("cmdk-input");
+  const statusEl = document.getElementById("cmdk-status");
   if (!list) return;
   const { matches, hint } = parseCommandQuery(query, SITE_DATA.commands);
   cmdkMatches = matches;
@@ -546,11 +588,20 @@ function renderCmdkList(query = "") {
   list.replaceChildren();
 
   if (matches.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "cmdk-empty";
-    empty.textContent = hint;
-    list.appendChild(empty);
+    if (input) {
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+    if (statusEl) {
+      statusEl.textContent = hint;
+      statusEl.hidden = false;
+    }
     return;
+  }
+
+  if (statusEl) {
+    statusEl.textContent = "";
+    statusEl.hidden = true;
   }
 
   matches.forEach((cmd, idx) => {
@@ -584,12 +635,18 @@ function renderCmdkList(query = "") {
     li.addEventListener("click", () => executeCmdkAction(cmd.action));
     list.appendChild(li);
   });
+
+  if (input) {
+    input.setAttribute("aria-expanded", "true");
+    input.setAttribute("aria-activedescendant", "cmdk-opt-0");
+  }
 }
 
 function setCmdkActive(idx) {
   if (!cmdkMatches.length) return;
   cmdkActiveIndex = (idx + cmdkMatches.length) % cmdkMatches.length;
   const list = document.getElementById("cmdk-list");
+  const input = document.getElementById("cmdk-input");
   if (!list) return;
   const items = list.querySelectorAll(".cmdk-option");
   items.forEach((el, i) => {
@@ -597,6 +654,9 @@ function setCmdkActive(idx) {
     el.setAttribute("aria-selected", String(selected));
     if (selected) el.scrollIntoView({ block: "nearest" });
   });
+  if (input) {
+    input.setAttribute("aria-activedescendant", `cmdk-opt-${cmdkActiveIndex}`);
+  }
 }
 
 function openCmdk() {
@@ -641,6 +701,7 @@ function initCmdk() {
         setCmdkActive(cmdkActiveIndex - 1);
       } else if (e.key === "Enter") {
         e.preventDefault();
+        e.stopPropagation();
         const chosen = cmdkMatches[cmdkActiveIndex];
         if (chosen) executeCmdkAction(chosen.action);
       }
@@ -669,15 +730,19 @@ function initCmdk() {
       return;
     }
 
-    // Minimal focus trap inside Cmd+K dialog
+    // Strict focus trap inside Cmd+K dialog
     if (e.key === "Tab" && isOpen && backdrop) {
+      const dialog = backdrop.querySelector(".cmdk-dialog") || backdrop;
       const focusables = Array.from(
-        backdrop.querySelectorAll('input, button:not([disabled])')
+        dialog.querySelectorAll('input, button:not([disabled])')
       );
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (!dialog.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {

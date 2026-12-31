@@ -264,6 +264,48 @@ export function writeCache(storage, key, data, nowMs) {
 }
 
 /**
+ * Merges incoming partial or full live API responses with any prior cached
+ * payload so transient per-source failures never clobber valid data or claim
+ * a full live sync dishonestly.
+ */
+export function mergeLivePayloads(prevPayload, incoming, baselinePublicRepos, nowMs) {
+  const prev = prevPayload && typeof prevPayload === "object" ? prevPayload : {};
+  const hasUser = Boolean(incoming.user && typeof incoming.user.public_repos === "number");
+  const hasRepos = Array.isArray(incoming.repos) && incoming.repos.length > 0;
+  const hasHf = Array.isArray(incoming.hfModels) && incoming.hfModels.length > 0;
+
+  const incomingPrs = incoming.prs && typeof incoming.prs === "object" ? incoming.prs : {};
+  const prKeys = Object.keys(incomingPrs);
+  const allPrsOk = prKeys.length > 0 && prKeys.every((k) => incomingPrs[k] !== null);
+
+  const mergedPrs = { ...(prev.prs && typeof prev.prs === "object" ? prev.prs : {}) };
+  for (const k of prKeys) {
+    if (incomingPrs[k] !== null) {
+      mergedPrs[k] = incomingPrs[k];
+    } else if (!(k in mergedPrs)) {
+      mergedPrs[k] = null;
+    }
+  }
+
+  const allOk = hasUser && hasRepos && hasHf && allPrsOk;
+
+  const payload = {
+    syncedAt: nowMs,
+    syncQuality: allOk ? "live" : "partial",
+    publicRepos: hasUser
+      ? incoming.user.public_repos
+      : typeof prev.publicRepos === "number"
+        ? prev.publicRepos
+        : baselinePublicRepos,
+    repos: hasRepos ? incoming.repos : Array.isArray(prev.repos) ? prev.repos : [],
+    hfModels: hasHf ? incoming.hfModels : Array.isArray(prev.hfModels) ? prev.hfModels : [],
+    prs: mergedPrs,
+  };
+
+  return { payload, syncQuality: payload.syncQuality };
+}
+
+/**
  * Formats HH:MM in Africa/Tunis (UTC+1 year-round, zero DST ambiguity).
  */
 export function formatTunisClock(date = new Date()) {

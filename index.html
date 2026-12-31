@@ -84,8 +84,8 @@
       </nav>
 
       <div class="nav-controls">
-        <button id="cmdk-open" class="ctrl-btn" type="button" aria-haspopup="dialog" aria-controls="cmdk-backdrop" title="Open engineering command palette (Cmd+K or /)">
-          <span>⌘K</span>
+        <button id="cmdk-open" class="ctrl-btn" type="button" aria-haspopup="dialog" aria-controls="cmdk-backdrop" aria-label="Open engineering command palette (Command+K or slash)" title="Open engineering command palette (Cmd+K / Ctrl+K or /)">
+          <span aria-hidden="true">⌘K</span>
         </button>
         <button id="theme-toggle" class="ctrl-btn ctrl-btn-icon" type="button" aria-pressed="false" aria-label="Switch to Obsidian dark theme" title="Toggle Swiss Paper / Obsidian theme">
           <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -745,13 +745,15 @@
 
   <!-- ⌘K Swiss Command Launcher -->
   <div id="cmdk-backdrop" class="cmdk-backdrop" hidden>
-    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdk-label">
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+      <h2 id="cmdk-title" class="sr-only">Engineering command palette</h2>
       <div class="cmdk-input-row">
-        <span id="cmdk-label" class="cmdk-prompt">&gt;_</span>
-        <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" placeholder="Type a command (prs, repos, visa de, lens systems, email, whoami)...">
+        <span class="cmdk-prompt" aria-hidden="true">&gt;_</span>
+        <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-label="Filter or run command" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" placeholder="Type a command (prs, repos, visa de, lens systems, email, whoami)...">
         <button id="cmdk-close" class="cmdk-esc" type="button" aria-label="Close command palette">ESC</button>
       </div>
       <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Available commands"></ul>
+      <p id="cmdk-status" class="cmdk-empty" role="status" aria-live="polite" hidden></p>
       <div id="cmdk-preview" class="cmdk-preview" hidden></div>
       <div class="cmdk-foot">
         <span>↑↓ navigate · ↵ run · esc close</span>

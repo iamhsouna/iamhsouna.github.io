@@ -13,13 +13,16 @@
   --rule: #D6D1C7;
   --rule-strong: #A8A093;
   --accent: #C83E2B;
+  --accent-text: #A42B1A;
   --accent-soft: rgba(200, 62, 43, 0.08);
   --accent-border: rgba(200, 62, 43, 0.36);
   --signal: #0F766E;
+  --signal-text: #0A5E57;
   --signal-soft: rgba(15, 118, 110, 0.1);
   --signal-border: rgba(15, 118, 110, 0.32);
   --btn-primary-bg: #111110;
   --btn-primary-ink: #F7F5F0;
+  --btn-accent-hover-ink: #FFFFFF;
   --nav-bg: rgba(247, 245, 240, 0.9);
   --backdrop: rgba(17, 17, 16, 0.45);
   --shadow-modal: 0 24px 64px rgba(17, 17, 16, 0.18), 0 0 0 1px var(--rule);
@@ -43,13 +46,16 @@
   --rule: #262522;
   --rule-strong: #43403A;
   --accent: #E85A3F;
+  --accent-text: #F6826B;
   --accent-soft: rgba(232, 90, 63, 0.14);
   --accent-border: rgba(232, 90, 63, 0.42);
   --signal: #34D399;
+  --signal-text: #34D399;
   --signal-soft: rgba(52, 211, 153, 0.12);
   --signal-border: rgba(52, 211, 153, 0.34);
   --btn-primary-bg: #F4F1EA;
   --btn-primary-ink: #0B0B0A;
+  --btn-accent-hover-ink: #0B0B0A;
   --nav-bg: rgba(11, 11, 10, 0.9);
   --backdrop: rgba(0, 0, 0, 0.68);
   --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--rule-strong);
@@ -101,6 +107,22 @@ button {
   border-radius: 2px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -146,9 +168,10 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   min-height: 58px;
-  padding: 8px 0;
+  padding-block: 8px;
 }
 
 .folio-brand {
@@ -268,7 +291,7 @@ button {
 .ctrl-btn-accent:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--btn-accent-hover-ink);
 }
 
 /* ==========================================================================
@@ -295,7 +318,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--signal-text);
   margin-bottom: 18px;
 }
 
@@ -412,7 +435,7 @@ button {
 .btn-primary:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--btn-accent-hover-ink);
 }
 
 .btn-copy {
@@ -474,7 +497,7 @@ button {
 }
 
 .ledger-v-highlight {
-  color: var(--signal);
+  color: var(--signal-text);
   font-weight: 600;
 }
 
@@ -524,7 +547,7 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.08em;
 }
 
@@ -545,17 +568,11 @@ button {
   color: var(--ink-muted);
 }
 
-/* Dynamic Lens Section Order Wrapper */
+/* Dynamic Lens Section Order Wrapper (DOM-reordered by app.js for WCAG focus order) */
 .work-stack {
   display: flex;
   flex-direction: column;
 }
-
-.section-oss { order: 1; }
-.section-commercial { order: 2; }
-
-:root[data-lens="fullstack"] .section-commercial { order: 1; }
-:root[data-lens="fullstack"] .section-oss { order: 2; }
 
 /* ==========================================================================
    Section 02 — Upstream Open-Source Contributions Ledger
@@ -617,13 +634,13 @@ button {
 
 .pr-badge[data-state="MERGED"] {
   background: var(--signal-soft);
-  color: var(--signal);
+  color: var(--signal-text);
   border-color: var(--signal-border);
 }
 
 .pr-badge[data-state="OPEN"] {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent-border);
 }
 
@@ -716,7 +733,7 @@ button {
 }
 
 .card-index {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -894,7 +911,7 @@ button {
 .companion-stack {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .companion-desc {
@@ -978,7 +995,7 @@ button {
   font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   padding-top: 2px;
 }
 
@@ -1072,7 +1089,7 @@ button {
   margin-top: 4px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .mobility-facts {
@@ -1167,7 +1184,7 @@ button {
   padding: 2px 6px;
   border-radius: 3px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .cv-card.is-recommended .cv-rec-tag {
@@ -1184,7 +1201,7 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
@@ -1466,10 +1483,21 @@ button {
 
 @media (max-width: 768px) {
   .wrap {
-    padding: 0 18px;
+    padding-inline: 18px;
   }
 
   .nav-links {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
     display: none;
   }
 
@@ -1562,13 +1590,10 @@ button {
     border-bottom: none;
   }
 
-  .cta-row .btn {
+  .cta-row .btn,
+  .cta-row .btn-copy {
     width: 100%;
     justify-content: center;
-  }
-
-  .cta-row .btn-copy {
-    width: auto;
   }
 
   .toast {
@@ -1595,6 +1620,25 @@ button {
 }
 
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-raised: #FFFFFF;
+    --ink: #000000;
+    --ink-secondary: #111111;
+    --ink-muted: #444444;
+    --rule: #CCCCCC;
+    --rule-strong: #999999;
+    --accent: #A42B1A;
+    --accent-text: #A42B1A;
+    --accent-soft: #F7ECEA;
+    --accent-border: #C83E2B;
+    --signal: #0A5E57;
+    --signal-text: #0A5E57;
+    --signal-soft: #E9F5F3;
+    --signal-border: #0F766E;
+  }
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
