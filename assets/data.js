@@ -1,4 +1,4 @@
-export const CACHE_KEY = "zinoubi_live_cache_v1";
+export const CACHE_KEY = "zinoubi_live_cache_v2";
 export const CACHE_TTL_MS = 900_000;
 
 export const SITE_DATA = {
@@ -46,6 +46,26 @@ export const SITE_DATA = {
       baselineBadge: "MERGED",
     },
     {
+      key: "etcd-io/etcd#23274",
+      repo: "etcd-io/etcd",
+      number: 23274,
+      url: "https://github.com/etcd-io/etcd/pull/23274",
+      title: "server/storage/backend: avoid torn reads in batchTxBuffered.Unlock",
+      proof: "Eliminates lock-drop Delete+Put race (#23263) + ConcurrentReadTx cache versioning; 10/10 -race PASS",
+      stack: "Go · Distributed Systems",
+      baselineBadge: "OPEN",
+    },
+    {
+      key: "zellij-org/zellij#6245",
+      repo: "zellij-org/zellij",
+      number: 6245,
+      url: "https://github.com/zellij-org/zellij/pull/6245",
+      title: "fix(client): stop signal_listener on exit/switch and propagate socket probe errors",
+      proof: "Fixes signal_listener thread/FD leak & EMFILE socket probe handling (#6230) across Unix/Windows",
+      stack: "Rust · Linux Systems",
+      baselineBadge: "OPEN",
+    },
+    {
       key: "NVIDIA/aicr#4788",
       repo: "NVIDIA/aicr",
       number: 4788,
@@ -83,7 +103,7 @@ export const SITE_DATA = {
       title: "Preserve 64-bit integer payloads across pandas nullable joins & extend CI merge guard",
       proof: "Guards silent float64 precision loss (#3359) + strict CI boundary/type hygiene",
       stack: "Python · Pandas",
-      baselineBadge: "DRAFT",
+      baselineBadge: "OPEN",
     },
   ],
 
@@ -308,7 +328,7 @@ export const SITE_DATA = {
       bullets: [
         "Designed, built, and shipped full-stack web, mobile, and desktop software in TypeScript (Next.js, NestJS), PHP, Flutter, and Rust/Tauri backed by PostgreSQL/PostGIS, MySQL, and SQLite.",
         "Architected hardened Linux/Proxmox VE/Docker environments, multi-node AI agent control planes, and local GPU inference stacks (llama.cpp, vLLM, EXL3, CUDA) plus 18,776+ all-time Hugging Face GGUF downloads.",
-        "Contributed verified upstream fixes & test harnesses to Graphistry (2 merged PRs), NVIDIA AICR, NATS Server, and Atuin alongside public Rust, Go, and Python developer tools.",
+        "Contributed verified upstream fixes & test harnesses to Graphistry (2 merged PRs), etcd, Zellij, NVIDIA AICR, NATS Server, and Atuin alongside public Rust, Go, and Python developer tools.",
       ],
     },
     {
@@ -445,9 +465,9 @@ export const SITE_DATA = {
     {
       id: "prs",
       name: "prs",
-      label: "Jump to Upstream Open-Source PRs (Graphistry, NVIDIA, NATS, Atuin)",
+      label: "Jump to Upstream Open-Source PRs (Graphistry, etcd, Zellij, NVIDIA, NATS, Atuin)",
       hint: "Section 02",
-      keywords: ["prs", "pr", "oss", "open source", "nvidia", "nats", "graphistry", "atuin"],
+      keywords: ["prs", "pr", "oss", "open source", "etcd", "zellij", "nvidia", "nats", "graphistry", "atuin"],
       action: { type: "scroll", target: "#oss-proof" },
     },
     {

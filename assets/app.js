@@ -493,7 +493,7 @@ function renderCmdkPreview(mode) {
       ? [
           ["Hsouna Zinoubi (@iamhsouna)", " — Senior Full-Stack & Linux / AI Systems Architect (since 2008)."],
           ["Stack:", " Rust · Go · TypeScript (Next.js/NestJS) · Python · PHP · Proxmox · Docker · CUDA · llama.cpp."],
-          ["Proof:", " Graphistry (2 merged PRs), NVIDIA AICR, NATS Server, Atuin, 18,776+ HF GGUF downloads."],
+          ["Proof:", " Graphistry (2 merged PRs), etcd, Zellij, NVIDIA AICR, NATS Server, Atuin; 18,776+ HF GGUF downloads."],
           ["Availability:", " Immediate relocation (EU / Canada C16 / UAE) or Remote B2B (UTC+1 / CET)."],
         ]
       : [
