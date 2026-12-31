@@ -1,4 +1,4 @@
-export const CACHE_KEY = "zinoubi_live_cache_v2";
+export const CACHE_KEY = "zinoubi_live_cache_v3";
 export const CACHE_TTL_MS = 900_000;
 
 export const SITE_DATA = {
@@ -25,6 +25,16 @@ export const SITE_DATA = {
   },
 
   pullRequests: [
+    {
+      key: "NVIDIA/aicr#4788",
+      repo: "NVIDIA/aicr",
+      number: 4788,
+      url: "https://github.com/NVIDIA/aicr/pull/4788",
+      title: "Keep nodewright ServiceMonitor in Fleet HelmOp recipe.yaml",
+      proof: "Approved & merged upstream into NVIDIA/aicr (#4785)",
+      stack: "Go · Kubernetes",
+      baselineBadge: "MERGED",
+    },
     {
       key: "graphistry/pygraphistry#3406",
       repo: "graphistry/pygraphistry",
@@ -63,16 +73,6 @@ export const SITE_DATA = {
       title: "fix(client): stop signal_listener on exit/switch and propagate socket probe errors",
       proof: "Fixes signal_listener thread/FD leak & EMFILE socket probe handling (#6230) across Unix/Windows",
       stack: "Rust · Linux Systems",
-      baselineBadge: "OPEN",
-    },
-    {
-      key: "NVIDIA/aicr#4788",
-      repo: "NVIDIA/aicr",
-      number: 4788,
-      url: "https://github.com/NVIDIA/aicr/pull/4788",
-      title: "Preserve nodewright ServiceMonitor in Fleet HelmOp recipe & validator handling",
-      proof: "Fixes Helm upgrade compatibility (#4785); independently reproduced & validated",
-      stack: "Go · Kubernetes",
       baselineBadge: "OPEN",
     },
     {
@@ -328,7 +328,7 @@ export const SITE_DATA = {
       bullets: [
         "Designed, built, and shipped full-stack web, mobile, and desktop software in TypeScript (Next.js, NestJS), PHP, Flutter, and Rust/Tauri backed by PostgreSQL/PostGIS, MySQL, and SQLite.",
         "Architected hardened Linux/Proxmox VE/Docker environments, multi-node AI agent control planes, and local GPU inference stacks (llama.cpp, vLLM, EXL3, CUDA) plus 18,776+ all-time Hugging Face GGUF downloads.",
-        "Contributed verified upstream fixes & test harnesses to Graphistry (2 merged PRs), etcd, Zellij, NVIDIA AICR, NATS Server, and Atuin alongside public Rust, Go, and Python developer tools.",
+        "Contributed verified upstream fixes & test harnesses to NVIDIA AICR (merged PR), Graphistry (2 merged PRs), etcd, Zellij, NATS Server, and Atuin alongside public Rust, Go, and Python developer tools.",
       ],
     },
     {
