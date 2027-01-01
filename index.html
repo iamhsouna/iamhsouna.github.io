@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hsouna Zinoubi — Systems, AI Infrastructure &amp; Full-Stack Engineer</title>
-  <meta name="description" content="Hsouna Zinoubi — Senior Full-Stack Software Engineer & Linux / AI Systems Architect (18 yrs since 2008). Upstream OSS contributor to Graphistry, etcd, Zellij, NVIDIA, NATS & Atuin; Rust, Go, TypeScript, Python, Proxmox, Docker, CUDA, llama.cpp. Open to relocation (EU / Canada / UAE) & remote B2B (UTC+1).">
+  <meta name="description" content="Hsouna Zinoubi — Senior Full-Stack Software Engineer & Linux / AI Systems Architect (18 yrs since 2008). Upstream OSS contributor to NVIDIA, Graphistry, whisper.blood, etcd, Zellij, NATS & Atuin; Rust, Go, Blood/Metal, TypeScript, Python, Proxmox, Docker, CUDA, llama.cpp. Open to relocation (EU / Canada / UAE) & remote B2B (UTC+1).">
   <link rel="canonical" href="https://zinoubi.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zinoubi.com/">
   <meta property="og:title" content="Hsouna Zinoubi — Systems, AI Infrastructure & Full-Stack Engineer">
-  <meta property="og:description" content="18 years shipping production software, hardened Linux/Proxmox systems, local GPU AI inference (18,776+ Hugging Face GGUF downloads), and verified upstream PRs to Graphistry, etcd, Zellij, NVIDIA, NATS & Atuin.">
+  <meta property="og:description" content="18 years shipping production software, hardened Linux/Proxmox systems, local GPU AI inference (18,776+ Hugging Face GGUF downloads), and verified upstream PRs to NVIDIA, Graphistry, whisper.blood, etcd, Zellij, NATS & Atuin.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Hsouna Zinoubi — Systems, AI Infrastructure & Full-Stack Engineer">
-  <meta name="twitter:description" content="Proof, not adjectives. Verified OSS PRs (Graphistry, etcd, Zellij, NVIDIA, NATS, Atuin), Rust/Go/TS systems, and EU/Canada/UAE relocation eligibility.">
+  <meta name="twitter:description" content="Proof, not adjectives. Verified OSS PRs (NVIDIA, Graphistry, whisper.blood, etcd, Zellij, NATS, Atuin), Rust/Go/Metal/TS systems, and EU/Canada/UAE relocation eligibility.">
   <script>
     try {
       if (localStorage.getItem("zinoubi_theme") === "dark") {
@@ -147,11 +147,11 @@
             </li>
             <li class="ledger-row">
               <span class="ledger-k">Upstream OSS</span>
-              <span id="ledger-oss" class="ledger-v ledger-v-highlight">3 Merged · 5 Open</span>
+              <span id="ledger-oss" class="ledger-v ledger-v-highlight">3 Merged · 7 Open</span>
             </li>
             <li class="ledger-row">
               <span class="ledger-k">Public Repos</span>
-              <span id="ledger-repos" class="ledger-v">18 public</span>
+              <span id="ledger-repos" class="ledger-v">22 public</span>
             </li>
             <li class="ledger-row">
               <span class="ledger-k">Hugging Face</span>
@@ -165,7 +165,7 @@
           <div class="ledger-foot">
             <span class="sync-indicator">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="ledger-sync">Verified snapshot · Dec 2026</span>
+              <span id="ledger-sync">Verified snapshot · Jan 2027</span>
             </span>
             <span>UTC+1 / CET</span>
           </div>
@@ -214,6 +214,28 @@
             <span>100% changed-line coverage via stdlib sys.modules stubbing; merged upstream</span>
           </div>
           <div class="pr-stack">Python · Testing</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="Heman10x-NGU/whisper.blood#14" href="https://github.com/Heman10x-NGU/whisper.blood/pull/14" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">Heman10x-NGU/whisper.blood <span class="pr-num">#14</span></div>
+          <div><span class="pr-badge" data-state="OPEN">OPEN</span></div>
+          <div class="pr-desc">
+            <strong>feat(align): add --word-timestamps via Metal cross-attention alignment heads &amp; DTW</strong>
+            <span>Zero-overhead sibling Metal kernel + OpenAI alignment heads &amp; DTW (#2); 32/32 tests, +0.55 ms on M1 Ultra</span>
+          </div>
+          <div class="pr-stack">Blood · Apple Metal</div>
+          <div class="pr-arrow" aria-hidden="true">↗</div>
+        </a>
+
+        <a class="pr-row" data-pr-key="NVIDIA/aicr#4846" href="https://github.com/NVIDIA/aicr/pull/4846" target="_blank" rel="noopener noreferrer">
+          <div class="pr-repo">NVIDIA/aicr <span class="pr-num">#4846</span></div>
+          <div><span class="pr-badge" data-state="OPEN">OPEN</span></div>
+          <div class="pr-desc">
+            <strong>fix(manifest): bound total work and output when rendering templates</strong>
+            <span>AST instrumentation + render budget caps against template/recursion bombs (#4263); 97.1% coverage, 0 lint</span>
+          </div>
+          <div class="pr-stack">Go · Kubernetes</div>
           <div class="pr-arrow" aria-hidden="true">↗</div>
         </a>
 

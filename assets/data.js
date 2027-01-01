@@ -1,4 +1,4 @@
-export const CACHE_KEY = "zinoubi_live_cache_v3";
+export const CACHE_KEY = "zinoubi_live_cache_v4";
 export const CACHE_TTL_MS = 900_000;
 
 export const SITE_DATA = {
@@ -19,9 +19,9 @@ export const SITE_DATA = {
   baselineMetrics: {
     yearsExperience: "18 yrs (2008–2026)",
     yearlyContributions: "1,702 / yr · SSH Signed",
-    publicRepos: 18,
+    publicRepos: 22,
     hfDownloadsAllTime: 18776,
-    snapshotDateLabel: "Verified snapshot · Dec 2026",
+    snapshotDateLabel: "Verified snapshot · Jan 2027",
   },
 
   pullRequests: [
@@ -54,6 +54,26 @@ export const SITE_DATA = {
       proof: "100% changed-line coverage via stdlib sys.modules stubbing; merged upstream",
       stack: "Python · Testing",
       baselineBadge: "MERGED",
+    },
+    {
+      key: "Heman10x-NGU/whisper.blood#14",
+      repo: "Heman10x-NGU/whisper.blood",
+      number: 14,
+      url: "https://github.com/Heman10x-NGU/whisper.blood/pull/14",
+      title: "feat(align): add --word-timestamps via Metal cross-attention alignment heads & DTW",
+      proof: "Zero-overhead sibling Metal kernel + OpenAI alignment heads & DTW (#2); 32/32 tests, +0.55 ms on M1 Ultra",
+      stack: "Blood · Apple Metal",
+      baselineBadge: "OPEN",
+    },
+    {
+      key: "NVIDIA/aicr#4846",
+      repo: "NVIDIA/aicr",
+      number: 4846,
+      url: "https://github.com/NVIDIA/aicr/pull/4846",
+      title: "fix(manifest): bound total work and output when rendering templates",
+      proof: "AST instrumentation + render budget caps against template/recursion bombs (#4263); 97.1% coverage, 0 lint",
+      stack: "Go · Kubernetes",
+      baselineBadge: "OPEN",
     },
     {
       key: "etcd-io/etcd#23274",
